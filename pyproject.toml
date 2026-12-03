@@ -12,7 +12,7 @@ requires = [ "uv-build>=0.13,<0.14" ]
 
 [project]
 name = "mqt-ionshuttler"
-version = "0.3.1.dev0"
+version = "0.4.0.dev0"
 import-names = [ "mqt.ionshuttler" ]
 import-namespaces = [ "mqt" ]
 description = "A solver for the shuttling problem in QCCD quantum computers"
