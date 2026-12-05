@@ -71,7 +71,7 @@ python -m pip install mqt.ionshuttler
 Verify the installation:
 
 ```console
-python -c "import mqt.ionshuttler; print(mqt.ionshuttler.__version__)"
+python -c "from importlib.metadata import version; print(version('mqt.ionshuttler'))"
 ```
 
 This prints the installed package version.
