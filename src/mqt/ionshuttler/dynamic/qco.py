@@ -100,9 +100,9 @@ class _Logic:
     def condition(self, expression: _Expression) -> Condition:
         """Return the condition that the value is not zero.
 
-        Raises:
-            ValueError: If the value reads a bit that is never set or that a loop writes in another iteration.
-        """  # ruff: ignore[docstring-extraneous-exception] - Raised while converting the value.
+        A value that reads a bit that is never set, or a bit that a loop writes
+        in another iteration, raises ``ValueError``.
+        """
         return reduce(operator.or_, self.bits(expression), Condition.never())
 
     def bits(self, expression: _Expression) -> _Bits:

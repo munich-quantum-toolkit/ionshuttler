@@ -72,18 +72,19 @@ module attributes {mqt.layout = {initial = array<i64: 0, 1, 2, 3, 4, 5, 6, 7, 8,
     cbit.store %b_52, %b[%c7] : !cbit.reg<9>
     %q_53, %b_54 = qco.measure %q_17 : !qco.qubit
     cbit.store %b_54, %b[%c8] : !cbit.reg<9>
-    %0 = arith.extui %b_20 : i1 to i8
-    %b_55 = cbit.load %a[%c1] : !cbit.reg<9>
-    %1 = scf.if %b_55 -> (i8) {
-      %23 = arith.extui %b_20 : i1 to i64
+    %b_55 = cbit.load %a[%c0] : !cbit.reg<9>
+    %0 = arith.extui %b_55 : i1 to i8
+    %b_56 = cbit.load %a[%c1] : !cbit.reg<9>
+    %1 = scf.if %b_56 -> (i8) {
+      %23 = arith.extui %b_55 : i1 to i64
       %24 = arith.addi %23, %c1_i64 : i64
       %25 = arith.trunci %24 : i64 to i8
       scf.yield %25 : i8
     } else {
       scf.yield %0 : i8
     }
-    %b_56 = cbit.load %a[%c2] : !cbit.reg<9>
-    %2 = scf.if %b_56 -> (i8) {
+    %b_57 = cbit.load %a[%c2] : !cbit.reg<9>
+    %2 = scf.if %b_57 -> (i8) {
       %23 = arith.extsi %1 : i8 to i64
       %24 = arith.addi %23, %c1_i64 : i64
       %25 = arith.trunci %24 : i64 to i8
@@ -91,8 +92,8 @@ module attributes {mqt.layout = {initial = array<i64: 0, 1, 2, 3, 4, 5, 6, 7, 8,
     } else {
       scf.yield %1 : i8
     }
-    %b_57 = cbit.load %a[%c3] : !cbit.reg<9>
-    %3 = scf.if %b_57 -> (i8) {
+    %b_58 = cbit.load %a[%c3] : !cbit.reg<9>
+    %3 = scf.if %b_58 -> (i8) {
       %23 = arith.extsi %2 : i8 to i64
       %24 = arith.addi %23, %c1_i64 : i64
       %25 = arith.trunci %24 : i64 to i8
@@ -100,8 +101,8 @@ module attributes {mqt.layout = {initial = array<i64: 0, 1, 2, 3, 4, 5, 6, 7, 8,
     } else {
       scf.yield %2 : i8
     }
-    %b_58 = cbit.load %a[%c4] : !cbit.reg<9>
-    %4 = scf.if %b_58 -> (i8) {
+    %b_59 = cbit.load %a[%c4] : !cbit.reg<9>
+    %4 = scf.if %b_59 -> (i8) {
       %23 = arith.extsi %3 : i8 to i64
       %24 = arith.addi %23, %c1_i64 : i64
       %25 = arith.trunci %24 : i64 to i8
@@ -109,8 +110,8 @@ module attributes {mqt.layout = {initial = array<i64: 0, 1, 2, 3, 4, 5, 6, 7, 8,
     } else {
       scf.yield %3 : i8
     }
-    %b_59 = cbit.load %a[%c5] : !cbit.reg<9>
-    %5 = scf.if %b_59 -> (i8) {
+    %b_60 = cbit.load %a[%c5] : !cbit.reg<9>
+    %5 = scf.if %b_60 -> (i8) {
       %23 = arith.extsi %4 : i8 to i64
       %24 = arith.addi %23, %c1_i64 : i64
       %25 = arith.trunci %24 : i64 to i8
@@ -118,8 +119,8 @@ module attributes {mqt.layout = {initial = array<i64: 0, 1, 2, 3, 4, 5, 6, 7, 8,
     } else {
       scf.yield %4 : i8
     }
-    %b_60 = cbit.load %a[%c6] : !cbit.reg<9>
-    %6 = scf.if %b_60 -> (i8) {
+    %b_61 = cbit.load %a[%c6] : !cbit.reg<9>
+    %6 = scf.if %b_61 -> (i8) {
       %23 = arith.extsi %5 : i8 to i64
       %24 = arith.addi %23, %c1_i64 : i64
       %25 = arith.trunci %24 : i64 to i8
@@ -127,8 +128,8 @@ module attributes {mqt.layout = {initial = array<i64: 0, 1, 2, 3, 4, 5, 6, 7, 8,
     } else {
       scf.yield %5 : i8
     }
-    %b_61 = cbit.load %a[%c7] : !cbit.reg<9>
-    %7 = scf.if %b_61 -> (i8) {
+    %b_62 = cbit.load %a[%c7] : !cbit.reg<9>
+    %7 = scf.if %b_62 -> (i8) {
       %23 = arith.extsi %6 : i8 to i64
       %24 = arith.addi %23, %c1_i64 : i64
       %25 = arith.trunci %24 : i64 to i8
@@ -136,8 +137,8 @@ module attributes {mqt.layout = {initial = array<i64: 0, 1, 2, 3, 4, 5, 6, 7, 8,
     } else {
       scf.yield %6 : i8
     }
-    %b_62 = cbit.load %a[%c8] : !cbit.reg<9>
-    %8 = scf.if %b_62 -> (i8) {
+    %b_63 = cbit.load %a[%c8] : !cbit.reg<9>
+    %8 = scf.if %b_63 -> (i8) {
       %23 = arith.extsi %7 : i8 to i64
       %24 = arith.addi %23, %c1_i64 : i64
       %25 = arith.trunci %24 : i64 to i8
@@ -145,8 +146,8 @@ module attributes {mqt.layout = {initial = array<i64: 0, 1, 2, 3, 4, 5, 6, 7, 8,
     } else {
       scf.yield %7 : i8
     }
-    %b_63 = cbit.load %b[%c0] : !cbit.reg<9>
-    %9 = scf.if %b_63 -> (i8) {
+    %b_64 = cbit.load %b[%c0] : !cbit.reg<9>
+    %9 = scf.if %b_64 -> (i8) {
       %23 = arith.extsi %8 : i8 to i64
       %24 = arith.addi %23, %c1_i64 : i64
       %25 = arith.trunci %24 : i64 to i8
@@ -154,8 +155,8 @@ module attributes {mqt.layout = {initial = array<i64: 0, 1, 2, 3, 4, 5, 6, 7, 8,
     } else {
       scf.yield %8 : i8
     }
-    %b_64 = cbit.load %b[%c1] : !cbit.reg<9>
-    %10 = scf.if %b_64 -> (i8) {
+    %b_65 = cbit.load %b[%c1] : !cbit.reg<9>
+    %10 = scf.if %b_65 -> (i8) {
       %23 = arith.extsi %9 : i8 to i64
       %24 = arith.addi %23, %c1_i64 : i64
       %25 = arith.trunci %24 : i64 to i8
@@ -163,8 +164,8 @@ module attributes {mqt.layout = {initial = array<i64: 0, 1, 2, 3, 4, 5, 6, 7, 8,
     } else {
       scf.yield %9 : i8
     }
-    %b_65 = cbit.load %b[%c2] : !cbit.reg<9>
-    %11 = scf.if %b_65 -> (i8) {
+    %b_66 = cbit.load %b[%c2] : !cbit.reg<9>
+    %11 = scf.if %b_66 -> (i8) {
       %23 = arith.extsi %10 : i8 to i64
       %24 = arith.addi %23, %c1_i64 : i64
       %25 = arith.trunci %24 : i64 to i8
@@ -172,8 +173,8 @@ module attributes {mqt.layout = {initial = array<i64: 0, 1, 2, 3, 4, 5, 6, 7, 8,
     } else {
       scf.yield %10 : i8
     }
-    %b_66 = cbit.load %b[%c3] : !cbit.reg<9>
-    %12 = scf.if %b_66 -> (i8) {
+    %b_67 = cbit.load %b[%c3] : !cbit.reg<9>
+    %12 = scf.if %b_67 -> (i8) {
       %23 = arith.extsi %11 : i8 to i64
       %24 = arith.addi %23, %c1_i64 : i64
       %25 = arith.trunci %24 : i64 to i8
@@ -181,8 +182,8 @@ module attributes {mqt.layout = {initial = array<i64: 0, 1, 2, 3, 4, 5, 6, 7, 8,
     } else {
       scf.yield %11 : i8
     }
-    %b_67 = cbit.load %b[%c4] : !cbit.reg<9>
-    %13 = scf.if %b_67 -> (i8) {
+    %b_68 = cbit.load %b[%c4] : !cbit.reg<9>
+    %13 = scf.if %b_68 -> (i8) {
       %23 = arith.extsi %12 : i8 to i64
       %24 = arith.addi %23, %c1_i64 : i64
       %25 = arith.trunci %24 : i64 to i8
@@ -190,8 +191,8 @@ module attributes {mqt.layout = {initial = array<i64: 0, 1, 2, 3, 4, 5, 6, 7, 8,
     } else {
       scf.yield %12 : i8
     }
-    %b_68 = cbit.load %b[%c5] : !cbit.reg<9>
-    %14 = scf.if %b_68 -> (i8) {
+    %b_69 = cbit.load %b[%c5] : !cbit.reg<9>
+    %14 = scf.if %b_69 -> (i8) {
       %23 = arith.extsi %13 : i8 to i64
       %24 = arith.addi %23, %c1_i64 : i64
       %25 = arith.trunci %24 : i64 to i8
@@ -199,8 +200,8 @@ module attributes {mqt.layout = {initial = array<i64: 0, 1, 2, 3, 4, 5, 6, 7, 8,
     } else {
       scf.yield %13 : i8
     }
-    %b_69 = cbit.load %b[%c6] : !cbit.reg<9>
-    %15 = scf.if %b_69 -> (i8) {
+    %b_70 = cbit.load %b[%c6] : !cbit.reg<9>
+    %15 = scf.if %b_70 -> (i8) {
       %23 = arith.extsi %14 : i8 to i64
       %24 = arith.addi %23, %c1_i64 : i64
       %25 = arith.trunci %24 : i64 to i8
@@ -208,8 +209,8 @@ module attributes {mqt.layout = {initial = array<i64: 0, 1, 2, 3, 4, 5, 6, 7, 8,
     } else {
       scf.yield %14 : i8
     }
-    %b_70 = cbit.load %b[%c7] : !cbit.reg<9>
-    %16 = scf.if %b_70 -> (i8) {
+    %b_71 = cbit.load %b[%c7] : !cbit.reg<9>
+    %16 = scf.if %b_71 -> (i8) {
       %23 = arith.extsi %15 : i8 to i64
       %24 = arith.addi %23, %c1_i64 : i64
       %25 = arith.trunci %24 : i64 to i8
@@ -217,8 +218,8 @@ module attributes {mqt.layout = {initial = array<i64: 0, 1, 2, 3, 4, 5, 6, 7, 8,
     } else {
       scf.yield %15 : i8
     }
-    %b_71 = cbit.load %b[%c8] : !cbit.reg<9>
-    %17 = scf.if %b_71 -> (i8) {
+    %b_72 = cbit.load %b[%c8] : !cbit.reg<9>
+    %17 = scf.if %b_72 -> (i8) {
       %23 = arith.extsi %16 : i8 to i64
       %24 = arith.addi %23, %c1_i64 : i64
       %25 = arith.trunci %24 : i64 to i8
@@ -246,36 +247,36 @@ module attributes {mqt.layout = {initial = array<i64: 0, 1, 2, 3, 4, 5, 6, 7, 8,
     qco.sink %q_49 : !qco.qubit
     qco.sink %q_51 : !qco.qubit
     qco.sink %q_53 : !qco.qubit
-    %linearResults = qco.if %19 args(%q_75 = %q_18) -> (!qco.qubit) {
-      %q_76 = qco.rz(%cst_0) %q_75 : !qco.qubit
-      %q_77 = qco.rx(%cst) %q_76 : !qco.qubit
-      %q_78 = qco.rz(%cst_0) %q_77 : !qco.qubit
-      qco.yield %q_78 : !qco.qubit
-    } else args(%q_75 = %q_18) {
-      qco.yield %q_75 : !qco.qubit
+    %linearResults = qco.if %19 args(%q_76 = %q_18) -> (!qco.qubit) {
+      %q_77 = qco.rz(%cst_0) %q_76 : !qco.qubit
+      %q_78 = qco.rx(%cst) %q_77 : !qco.qubit
+      %q_79 = qco.rz(%cst_0) %q_78 : !qco.qubit
+      qco.yield %q_79 : !qco.qubit
+    } else args(%q_76 = %q_18) {
+      qco.yield %q_76 : !qco.qubit
     }
     %val = cbit.read %a : !cbit.reg<9> -> i9
-    %val_72 = cbit.read %b : !cbit.reg<9> -> i9
-    %20 = arith.cmpi eq, %val, %val_72 : i9
-    %linearResults_73 = qco.if %20 args(%q_75 = %linearResults) -> (!qco.qubit) {
-      %q_76 = qco.rz(%cst_0) %q_75 : !qco.qubit
-      %q_77 = qco.rx(%cst) %q_76 : !qco.qubit
-      %q_78 = qco.rz(%cst_0) %q_77 : !qco.qubit
-      qco.yield %q_78 : !qco.qubit
-    } else args(%q_75 = %linearResults) {
-      qco.yield %q_75 : !qco.qubit
+    %val_73 = cbit.read %b : !cbit.reg<9> -> i9
+    %20 = arith.cmpi eq, %val, %val_73 : i9
+    %linearResults_74 = qco.if %20 args(%q_76 = %linearResults) -> (!qco.qubit) {
+      %q_77 = qco.rz(%cst_0) %q_76 : !qco.qubit
+      %q_78 = qco.rx(%cst) %q_77 : !qco.qubit
+      %q_79 = qco.rz(%cst_0) %q_78 : !qco.qubit
+      qco.yield %q_79 : !qco.qubit
+    } else args(%q_76 = %linearResults) {
+      qco.yield %q_76 : !qco.qubit
     }
     %21 = arith.subi %18, %c3_i64 : i64
     %22 = arith.cmpi slt, %21, %c2_i64 : i64
-    %linearResults_74 = qco.if %22 args(%q_75 = %linearResults_73) -> (!qco.qubit) {
-      %q_76 = qco.rz(%cst_0) %q_75 : !qco.qubit
-      %q_77 = qco.rx(%cst) %q_76 : !qco.qubit
-      %q_78 = qco.rz(%cst_0) %q_77 : !qco.qubit
-      qco.yield %q_78 : !qco.qubit
-    } else args(%q_75 = %linearResults_73) {
-      qco.yield %q_75 : !qco.qubit
+    %linearResults_75 = qco.if %22 args(%q_76 = %linearResults_74) -> (!qco.qubit) {
+      %q_77 = qco.rz(%cst_0) %q_76 : !qco.qubit
+      %q_78 = qco.rx(%cst) %q_77 : !qco.qubit
+      %q_79 = qco.rz(%cst_0) %q_78 : !qco.qubit
+      qco.yield %q_79 : !qco.qubit
+    } else args(%q_76 = %linearResults_74) {
+      qco.yield %q_76 : !qco.qubit
     }
-    qco.sink %linearResults_74 : !qco.qubit
+    qco.sink %linearResults_75 : !qco.qubit
     return %a, %b, %17 : !cbit.reg<9>, !cbit.reg<9>, i8
   }
 }

@@ -23,7 +23,7 @@ selects the next schedule when an outcome arrives.
 Install the `dynamic` extra to read OpenQASM 3 programs with MQT Core:
 
 ```console
-pip install "mqt.ionshuttler[dynamic]"
+uv pip install "mqt.ionshuttler[dynamic]"
 ```
 
 {py:func}`~mqt.ionshuttler.dynamic.qco.program_from_qasm` imports the program

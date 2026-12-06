@@ -3,10 +3,10 @@ module attributes {mqt.layout = {initial = array<i64: 0, 1, 2>, input_count = 3 
     %cst = arith.constant 1.5707963267948966 : f64
     %cst_0 = arith.constant -3.1415926535897931 : f64
     %cst_1 = arith.constant -1.5707963267948966 : f64
+    %c3 = arith.constant 3 : index
     %c0_i2 = arith.constant 0 : i2
     %c0 = arith.constant 0 : index
     %c1 = arith.constant 1 : index
-    %c3 = arith.constant 3 : index
     %q = qco.static 0 : !qco.qubit
     %q_2 = qco.static 1 : !qco.qubit
     %q_3 = qco.static 2 : !qco.qubit

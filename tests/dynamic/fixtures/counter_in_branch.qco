@@ -3,14 +3,14 @@ module attributes {mqt.layout = {initial = array<i64: 0, 1, 2>, input_count = 3 
     %cst = arith.constant -3.1415926535897931 : f64
     %cst_0 = arith.constant -1.5707963267948966 : f64
     %c0_i2 = arith.constant 0 : i2
+    %c0_i8 = arith.constant 0 : i8
     %false = arith.constant false
     %c0 = arith.constant 0 : index
     %true = arith.constant true
     %c1 = arith.constant 1 : index
-    %c2_i64 = arith.constant 2 : i64
-    %c0_i8 = arith.constant 0 : i8
     %c1_i8 = arith.constant 1 : i8
     %c2_i8 = arith.constant 2 : i8
+    %c2_i64 = arith.constant 2 : i64
     %q = qco.static 0 : !qco.qubit
     %q_1 = qco.static 1 : !qco.qubit
     %q_2 = qco.static 2 : !qco.qubit

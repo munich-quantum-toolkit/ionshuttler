@@ -137,9 +137,9 @@ class Condition:
     def holds(self, values: Mapping[int, int]) -> bool:
         """Return whether the condition holds for the given measurement outcomes.
 
-        Raises:
-            KeyError: If ``values`` lacks an outcome that the condition reads.
-        """  # ruff: ignore[docstring-extraneous-exception] - The outcome lookup raises KeyError.
+        ``values`` must contain every outcome that the condition reads; a
+        missing outcome raises ``KeyError``.
+        """
         results: list[bool] = []
         for operation, outcome, operands in self._part_list():
             if operation == "measured":
@@ -445,9 +445,9 @@ class Program:
     def path(self, values: Mapping[OutcomeKey, int]) -> tuple[Circuit, ...]:
         """Return the circuits that run for the given measurement outcomes, with loops repeated.
 
-        Raises:
-            ValueError: If a conditional loop repeats forever for these outcomes.
-        """  # ruff: ignore[docstring-extraneous-exception] - The path walk raises ValueError.
+        A conditional loop that repeats forever for these outcomes raises
+        ``ValueError``.
+        """
         circuits: list[Circuit] = []
 
         def collect(step: object, _iterations: tuple[int, ...]) -> None:
@@ -609,11 +609,9 @@ def enumerate_paths(steps: Sequence[object], *, max_iterations: int | None = Non
     Steps follow the shapes described in :func:`outcome_depths`. Each
     assignment contains exactly the outcomes that the conditions on its path
     read. A conditional loop needs ``max_iterations``; paths with more
-    iterations are left out.
-
-    Raises:
-        ValueError: If a conditional loop is reached and ``max_iterations`` is ``None``.
-    """  # ruff: ignore[docstring-extraneous-exception] - The path walk raises ValueError.
+    iterations are left out. A conditional loop without ``max_iterations``
+    raises ``ValueError``.
+    """
     depths = outcome_depths(steps)
     seen: set[tuple[bool, ...]] = set()
     work = tuple((step, ()) for step in steps)

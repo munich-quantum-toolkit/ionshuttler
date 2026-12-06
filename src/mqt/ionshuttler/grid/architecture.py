@@ -29,7 +29,6 @@ from mqt.ionshuttler.grid.model import (
     Junction,
     ProcessingZone,
     Segment,
-    SegmentEndpoint,
     SegmentOccupancy,
     TransportTiming,
 )
@@ -41,6 +40,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
     from mqt.ionshuttler.core.schedule import Schedule, ScheduledAction
+    from mqt.ionshuttler.grid.endpoint import SegmentEndpoint
 
 GRID_ARCHITECTURE_SCHEMA = "mqt.ionshuttler.grid.architecture"
 GRID_ARCHITECTURE_VERSION = 1
@@ -348,14 +348,12 @@ class GridArchitecture:
         """Validate and replay a Grid schedule.
 
         Actions with the same start time form one layer, which
-        :meth:`apply_layer` applies as one state transition.
+        :meth:`apply_layer` applies as one state transition. An invalid schedule
+        raises ``ValueError``.
 
         Returns:
             The final Grid machine state at the schedule end time.
-
-        Raises:
-            ValueError: If the schedule is invalid.
-        """  # ruff: ignore[docstring-extraneous-exception] - Validation helpers raise ValueError.
+        """
         state = schedule.initial_state
         self._validate_state(state)
         for _start_time, layer in groupby(schedule.scheduled_actions, key=lambda item: item.start_time):

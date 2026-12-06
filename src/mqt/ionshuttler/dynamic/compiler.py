@@ -91,10 +91,8 @@ class ProgramResult:
         schedules before it can end, and a loop body must end in the state in
         which it starts. Every schedule starts idle, so every path through
         branches and loop iterations is then valid without listing the paths.
-
-        Raises:
-            ValueError: If a schedule or a connection is invalid.
-        """  # ruff: ignore[docstring-extraneous-exception] - Validation helpers raise ValueError.
+        An invalid schedule or connection raises ``ValueError``.
+        """
         _check_steps(self.program.steps, self.schedule.steps, "program")
         self._check_connections(self.schedule.steps, [self.schedule.initial_state], "program")
 

@@ -17,12 +17,12 @@ from mqt.ionshuttler.core.schedule import Schedule, ScheduledAction
 from .actions import Cycle, JunctionMove, Rearrangement
 from .architecture import GridArchitecture
 from .config import GridCompilerConfig, GridCompilerStrategy
+from .endpoint import SegmentEndpoint
 from .layouts import from_networkx, hexagonal_grid, rectangular_grid, square_grid
 from .model import (
     Junction,
     ProcessingZone,
     Segment,
-    SegmentEndpoint,
     SegmentOccupancy,
     TransportTiming,
 )

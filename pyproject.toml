@@ -69,7 +69,7 @@ dd = [
   "ortools>=9.15.6755; python_version>='3.13'",
 ]
 dynamic = [
-  "mqt-core>=4.1.1",
+  "mqt-core~=4.2.1",
 ]
 
 [project.urls]
@@ -89,7 +89,7 @@ dev = [
   "mqt-nox~=1.0.2",
 ]
 test = [
-  "mqt-core>=4.1.1",
+  "mqt-core~=4.2.1",
   "ortools>=9.14.6206",
   "pytest>=9.0.1",
   "pytest-cov>=7.1",

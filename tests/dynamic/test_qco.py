@@ -7,7 +7,7 @@
 
 """Tests for reading QCO programs.
 
-The ``.qco`` fixtures are MQT Core 4.1.1 output for the ``.qasm`` file with the
+The ``.qco`` fixtures are MQT Core 4.2.1 output for the ``.qasm`` file with the
 same name after native-gate synthesis with an all-to-all target.
 """
 
