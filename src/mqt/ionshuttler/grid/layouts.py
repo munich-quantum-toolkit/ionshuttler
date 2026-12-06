@@ -17,14 +17,13 @@ from mqt.ionshuttler.grid.model import (
     Junction,
     ProcessingZone,
     Segment,
+    SegmentEndpoint,
     SegmentOccupancy,
 )
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
     from typing import Protocol
-
-    from mqt.ionshuttler.grid.endpoint import SegmentEndpoint
 
     class _PhysicalGraph(Protocol):
         """Structural input used by the NetworkX adapter."""

@@ -29,6 +29,7 @@ from mqt.ionshuttler.grid.model import (
     Junction,
     ProcessingZone,
     Segment,
+    SegmentEndpoint,
     SegmentOccupancy,
     TransportTiming,
 )
@@ -40,7 +41,6 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
     from mqt.ionshuttler.core.schedule import Schedule, ScheduledAction
-    from mqt.ionshuttler.grid.endpoint import SegmentEndpoint
 
 GRID_ARCHITECTURE_SCHEMA = "mqt.ionshuttler.grid.architecture"
 GRID_ARCHITECTURE_VERSION = 1

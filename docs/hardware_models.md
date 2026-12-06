@@ -55,7 +55,7 @@ coordinates, colors, or labels.
 Each {py:class}`~mqt.ionshuttler.grid.model.Segment` exposes a
 {py:attr}`~mqt.ionshuttler.grid.model.Segment.start` endpoint and an
 {py:attr}`~mqt.ionshuttler.grid.model.Segment.end` endpoint. A
-{py:class}`~mqt.ionshuttler.grid.endpoint.SegmentEndpoint` stores the segment
+{py:class}`~mqt.ionshuttler.grid.model.SegmentEndpoint` stores the segment
 identity and the literal orientation `"start"` or `"end"`. The model does not
 define a separate endpoint enum.
 

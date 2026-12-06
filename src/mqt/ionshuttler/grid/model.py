@@ -9,22 +9,26 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import StrEnum
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 
 from mqt.ionshuttler.core.actions import Action
 from mqt.ionshuttler.core.gates import GateAction, Measure, Reset, Rx, Rxx, Ry, Ryy, Rz, Rzz
 
 from .._json_utils import require_int, require_list, require_mapping, require_str, require_str_list
-from .actions import Rearrangement
-from .endpoint import SegmentEndpoint, require_identifier
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
 LOCAL_GATE_TYPES: tuple[type[GateAction], ...] = (Rx, Ry, Rz, Rxx, Ryy, Rzz, Measure, Reset)
-SEGMENT_ACTION_TYPES: tuple[type[Action], ...] = (Rearrangement,)
+
+
+def _segment_action_types() -> tuple[type[Action], ...]:
+    """Return the action types that a segment can support."""
+    from .actions import Rearrangement  # ruff: ignore[import-outside-top-level] - A top-level import would create a model/action cycle.
+
+    return (Rearrangement,)
 
 
 class SegmentOccupancy(StrEnum):
@@ -32,6 +36,46 @@ class SegmentOccupancy(StrEnum):
 
     ORDERED = "ordered"
     UNORDERED = "unordered"
+
+
+@dataclass(frozen=True, order=True)
+class SegmentEndpoint:
+    """Identify one stable segment boundary."""
+
+    segment_id: str
+    orientation: Literal["start", "end"]
+
+    def __post_init__(self) -> None:
+        """Validate the segment identity and endpoint orientation.
+
+        Raises:
+            ValueError: If the orientation is not ``"start"`` or ``"end"``.
+        """
+        _require_identifier(self.segment_id, "segment_id")
+        if self.orientation not in {"start", "end"}:
+            msg = "orientation must be 'start' or 'end'"
+            raise ValueError(msg)
+
+    def to_dict(self) -> dict[str, str]:
+        """Return JSON-compatible endpoint data."""
+        return {"segment_id": self.segment_id, "orientation": self.orientation}
+
+    @classmethod
+    def from_dict(cls, data: object) -> SegmentEndpoint:
+        """Restore an endpoint from serialized data.
+
+        Returns:
+            The restored endpoint.
+
+        Raises:
+            ValueError: If the serialized endpoint is invalid.
+        """
+        mapping = require_mapping(data, "segment endpoint")
+        orientation = require_str(mapping, "orientation")
+        if orientation not in {"start", "end"}:
+            msg = "endpoint orientation must be 'start' or 'end'"
+            raise ValueError(msg)
+        return cls(require_str(mapping, "segment_id"), orientation)
 
 
 @dataclass(frozen=True)
@@ -46,7 +90,7 @@ class Segment:
     capacity: int = 1
     occupancy: SegmentOccupancy = SegmentOccupancy.ORDERED
     processing_zones: tuple[ProcessingZone, ...] = ()
-    supported_action_types: tuple[type[Action], ...] = SEGMENT_ACTION_TYPES
+    supported_action_types: tuple[type[Action], ...] = field(default_factory=_segment_action_types)
 
     def __post_init__(self) -> None:
         """Validate the segment.
@@ -55,7 +99,7 @@ class Segment:
             TypeError: If a field has the wrong type.
             ValueError: If identities or action types repeat, or an action type is unavailable.
         """
-        require_identifier(self.segment_id, "segment_id")
+        _require_identifier(self.segment_id, "segment_id")
         _require_positive_int(self.capacity, "capacity")
         if not isinstance(self.occupancy, SegmentOccupancy):
             msg = "occupancy must be a SegmentOccupancy"
@@ -77,7 +121,8 @@ class Segment:
         if len(set(action_types)) != len(action_types):
             msg = "supported_action_types must not contain duplicates"
             raise ValueError(msg)
-        unknown = [action_type.__name__ for action_type in action_types if action_type not in SEGMENT_ACTION_TYPES]
+        available = _segment_action_types()
+        unknown = [action_type.__name__ for action_type in action_types if action_type not in available]
         if unknown:
             msg = f"segments implement no action types named: {', '.join(unknown)}"
             raise ValueError(msg)
@@ -137,7 +182,7 @@ class Segment:
             else gate_types
         )
         action_registry = (
-            {action_type.serialized_type: action_type for action_type in SEGMENT_ACTION_TYPES}
+            {action_type.serialized_type: action_type for action_type in _segment_action_types()}
             if action_types is None
             else action_types
         )
@@ -174,7 +219,7 @@ class Junction:
             TypeError: If an endpoint has the wrong type.
             ValueError: If an endpoint occurs more than once.
         """
-        require_identifier(self.junction_id, "junction_id")
+        _require_identifier(self.junction_id, "junction_id")
         endpoints = tuple(self.endpoints)
         if any(not isinstance(endpoint, SegmentEndpoint) for endpoint in endpoints):
             msg = "endpoints must contain SegmentEndpoint values"
@@ -219,7 +264,7 @@ class ProcessingZone:
             TypeError: If a field has the wrong type.
             ValueError: If an identity is empty or gate types repeat.
         """
-        require_identifier(self.zone_id, "zone_id")
+        _require_identifier(self.zone_id, "zone_id")
         gate_types = tuple(self.supported_gate_types)
         if any(not isinstance(gate_type, type) or not issubclass(gate_type, GateAction) for gate_type in gate_types):
             msg = "supported_gate_types must contain GateAction subclasses"
@@ -303,6 +348,15 @@ class TransportTiming:
         return cls(require_int(mapping, "junction_move"), swap)
 
 
+def _require_identifier(value: object, label: str) -> None:
+    if not isinstance(value, str):
+        msg = f"{label} must be a string"
+        raise TypeError(msg)
+    if not value:
+        msg = f"{label} must be non-empty"
+        raise ValueError(msg)
+
+
 def _require_positive_int(value: object, label: str) -> None:
     if isinstance(value, bool) or not isinstance(value, int):
         msg = f"{label} must be an integer"
@@ -316,6 +370,7 @@ __all__ = [
     "Junction",
     "ProcessingZone",
     "Segment",
+    "SegmentEndpoint",
     "SegmentOccupancy",
     "TransportTiming",
 ]

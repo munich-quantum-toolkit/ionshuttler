@@ -16,7 +16,7 @@ import mqt.ionshuttler.core.gates as core_gates
 from mqt.ionshuttler.core.actions import Action, decode_action, index_action_types
 
 from .._json_utils import require_int_list, require_list, require_mapping, require_str
-from .endpoint import SegmentEndpoint
+from .model import SegmentEndpoint
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
