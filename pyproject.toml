@@ -12,7 +12,9 @@ requires = [ "uv-build>=0.13,<0.14" ]
 
 [project]
 name = "mqt-ionshuttler"
-version = "0.3.0"
+version = "0.4.0.dev0"
+import-names = [ "mqt.ionshuttler" ]
+import-namespaces = [ "mqt" ]
 description = "A solver for the shuttling problem in QCCD quantum computers"
 readme = "README.md"
 keywords = [ "compilation", "design automation", "MQT", "quantum computing", "SAT solver", "shuttling" ]
@@ -84,14 +86,13 @@ mqt-ionshuttler-heuristic = "mqt.ionshuttler.multi_shuttler.__main__:main"
 [dependency-groups]
 dev = [
   { include-group = "test" },
-  "nox>=2025.11.12",
+  "mqt-nox~=1.0.2",
 ]
 test = [
   "mqt-core>=4.1.1",
   "ortools>=9.14.6206",
   "pytest>=9.0.1",
   "pytest-cov>=7.1",
-  "pytest-sugar>=1.1.1",
   "pytest-xdist>=3.8",
 ]
 docs = [
@@ -313,11 +314,6 @@ strict = true
 testpaths = [ "tests" ]
 
 
-[tool.coverage]
-precision = 1
-show_missing = true
-skip_empty = true
-
 [tool.coverage.run]
 source = [ "mqt.ionshuttler" ]
 parallel = true
@@ -327,9 +323,12 @@ disable_warnings = [
 core = "sysmon"
 
 [tool.coverage.report]
+precision = 1
 exclude_also = [
   '\.\.\.',
   "if TYPE_CHECKING:",
   "raise AssertionError",
   "raise NotImplementedError",
 ]
+skip_empty = true
+show_missing = true
