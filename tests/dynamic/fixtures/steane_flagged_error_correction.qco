@@ -1,0 +1,1113 @@
+module attributes {mqt.layout = {initial = array<i64: 6, 7, 8, 2, 3, 4, 5, 0, 1>, input_count = 9 : i64, sites = array<i64: 0, 1, 2, 3, 4, 5, 6, 7, 8>}, mqt.target_env = #mqt.target_env<compilation_target = <sites = [<id = 0>, <id = 1>, <id = 2>, <id = 3>, <id = 4>, <id = 5>, <id = 6>, <id = 7>, <id = 8>], connectivity = all_to_all, couplings = [], native_operations = explicit, operations = [<name = "rx", arity = <kind = fixed, value = 1>, num_parameters = 1, site_tuples = []>, <name = "ry", arity = <kind = fixed, value = 1>, num_parameters = 1, site_tuples = []>, <name = "rz", arity = <kind = fixed, value = 1>, num_parameters = 1, site_tuples = []>, <name = "rxx", arity = <kind = fixed, value = 2>, num_parameters = 1, site_tuples = []>, <name = "measure", arity = <kind = fixed, value = 1>, num_parameters = 0, site_tuples = []>, <name = "reset", arity = <kind = fixed, value = 1>, num_parameters = 0, site_tuples = []>]>, payload_specification = <format = <id = "qco", version = "1.0.0", profile = "", encoding = text>, capabilities = [<id = "forward-branching", value = 0, constraints = []>, <id = "counted-iteration", value = 0, constraints = []>, <id = "conditional-loop", value = 0, constraints = []>], optional_capabilities_known = false>>} {
+  func.func @main() -> (!cbit.reg<6>, !cbit.reg<6>, !cbit.reg<6>) attributes {mqt.entry_point} {
+    %cst = arith.constant -1.5707963267948961 : f64
+    %cst_0 = arith.constant 1.5707963267948966 : f64
+    %cst_1 = arith.constant -1.5707963267948966 : f64
+    %cst_2 = arith.constant -3.1415926535897931 : f64
+    %c0_i6 = arith.constant 0 : i6
+    %c3 = arith.constant 3 : index
+    %c4 = arith.constant 4 : index
+    %c5 = arith.constant 5 : index
+    %c0 = arith.constant 0 : index
+    %true = arith.constant true
+    %c1 = arith.constant 1 : index
+    %c2 = arith.constant 2 : index
+    %q = qco.static 0 : !qco.qubit
+    %q_3 = qco.static 1 : !qco.qubit
+    %q_4 = qco.static 2 : !qco.qubit
+    %q_5 = qco.static 3 : !qco.qubit
+    %q_6 = qco.static 4 : !qco.qubit
+    %q_7 = qco.static 5 : !qco.qubit
+    %q_8 = qco.static 6 : !qco.qubit
+    %q_9 = qco.static 7 : !qco.qubit
+    %q_10 = qco.static 8 : !qco.qubit
+    %syn = cbit.alloc(#cbit.init<undefined>) {mqt.register_name = "syn"} : !cbit.reg<6>
+    cbit.write %c0_i6, %syn : i6, !cbit.reg<6>
+    %flg = cbit.alloc(#cbit.init<undefined>) {mqt.register_name = "flg"} : !cbit.reg<6>
+    cbit.write %c0_i6, %flg : i6, !cbit.reg<6>
+    %full = cbit.alloc(#cbit.init<undefined>) {mqt.register_name = "full"} : !cbit.reg<6>
+    cbit.write %c0_i6, %full : i6, !cbit.reg<6>
+    %q_11 = qco.rz(%cst_0) %q : !qco.qubit
+    %q_12 = qco.rx(%cst_2) %q_11 : !qco.qubit
+    %q_13 = qco.rz(%cst_0) %q_12 : !qco.qubit
+    %q_14 = qco.rz(%cst_2) %q_4 : !qco.qubit
+    %qubit0_out, %qubit1_out = qco.rxx(%cst_1) %q_13, %q_14 : !qco.qubit, !qco.qubit
+    %q_15 = qco.rx(%cst_0) %qubit1_out : !qco.qubit
+    %q_16 = qco.rz(%cst_2) %q_15 : !qco.qubit
+    %q_17 = qco.rx(%cst_1) %qubit0_out : !qco.qubit
+    %q_18 = qco.rz(%cst_2) %q_3 : !qco.qubit
+    %qubit0_out_19, %qubit1_out_20 = qco.rxx(%cst_1) %q_17, %q_18 : !qco.qubit, !qco.qubit
+    %q_21 = qco.rx(%cst_0) %qubit1_out_20 : !qco.qubit
+    %q_22 = qco.rx(%cst_1) %qubit0_out_19 : !qco.qubit
+    %q_23 = qco.rz(%cst_2) %q_5 : !qco.qubit
+    %qubit0_out_24, %qubit1_out_25 = qco.rxx(%cst_1) %q_22, %q_23 : !qco.qubit, !qco.qubit
+    %q_26 = qco.rx(%cst_0) %qubit1_out_25 : !qco.qubit
+    %q_27 = qco.rz(%cst_2) %q_26 : !qco.qubit
+    %q_28 = qco.rx(%cst_1) %qubit0_out_24 : !qco.qubit
+    %q_29 = qco.rz(%cst_2) %q_6 : !qco.qubit
+    %qubit0_out_30, %qubit1_out_31 = qco.rxx(%cst_1) %q_28, %q_29 : !qco.qubit, !qco.qubit
+    %q_32 = qco.rx(%cst_0) %qubit1_out_31 : !qco.qubit
+    %q_33 = qco.rz(%cst_2) %q_32 : !qco.qubit
+    %q_34 = qco.rx(%cst_1) %qubit0_out_30 : !qco.qubit
+    %qubit0_out_35, %qubit1_out_36 = qco.rxx(%cst_1) %q_34, %q_21 : !qco.qubit, !qco.qubit
+    %q_37 = qco.rx(%cst_0) %qubit1_out_36 : !qco.qubit
+    %q_38 = qco.rz(%cst_2) %q_37 : !qco.qubit
+    %q_39 = qco.rx(%cst_1) %qubit0_out_35 : !qco.qubit
+    %q_40 = qco.rz(%cst_2) %q_7 : !qco.qubit
+    %qubit0_out_41, %qubit1_out_42 = qco.rxx(%cst_1) %q_39, %q_40 : !qco.qubit, !qco.qubit
+    %q_43 = qco.rx(%cst_0) %qubit1_out_42 : !qco.qubit
+    %q_44 = qco.rz(%cst_2) %q_43 : !qco.qubit
+    %q_45 = qco.rx(%cst_0) %qubit0_out_41 : !qco.qubit
+    %q_46, %b = qco.measure %q_45 : !qco.qubit
+    cbit.store %b, %syn[%c0] : !cbit.reg<6>
+    %q_47, %b_48 = qco.measure %q_38 : !qco.qubit
+    cbit.store %b_48, %flg[%c0] : !cbit.reg<6>
+    %b_49 = cbit.load %syn[%c0] : !cbit.reg<6>
+    %0 = scf.if %b_49 -> (i1) {
+      scf.yield %true : i1
+    } else {
+      %b_50 = cbit.load %flg[%c0] : !cbit.reg<6>
+      scf.yield %b_50 : i1
+    }
+    %linearResults:9 = qco.if %0 args(%q_50 = %q_8, %q_51 = %q_9, %q_52 = %q_10, %q_53 = %q_16, %q_54 = %q_27, %q_55 = %q_33, %q_56 = %q_44, %q_57 = %q_46, %q_58 = %q_47) -> (!qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit) {
+      %q_59 = qco.reset %q_57 : !qco.qubit
+      %q_60 = qco.rz(%cst_0) %q_59 : !qco.qubit
+      %q_61 = qco.rx(%cst_2) %q_60 : !qco.qubit
+      %q_62 = qco.rz(%cst_0) %q_61 : !qco.qubit
+      %q_63 = qco.rz(%cst_2) %q_53 : !qco.qubit
+      %qubit0_out_64, %qubit1_out_65 = qco.rxx(%cst_1) %q_62, %q_63 : !qco.qubit, !qco.qubit
+      %q_66 = qco.rz(%cst_1) %qubit1_out_65 : !qco.qubit
+      %q_67 = qco.rx(%cst) %q_66 : !qco.qubit
+      %q_68 = qco.rx(%cst_1) %qubit0_out_64 : !qco.qubit
+      %q_69 = qco.rz(%cst_2) %q_54 : !qco.qubit
+      %qubit0_out_70, %qubit1_out_71 = qco.rxx(%cst_1) %q_68, %q_69 : !qco.qubit, !qco.qubit
+      %q_72 = qco.rx(%cst_0) %qubit1_out_71 : !qco.qubit
+      %q_73 = qco.rx(%cst_1) %qubit0_out_70 : !qco.qubit
+      %q_74 = qco.rz(%cst_2) %q_55 : !qco.qubit
+      %qubit0_out_75, %qubit1_out_76 = qco.rxx(%cst_1) %q_73, %q_74 : !qco.qubit, !qco.qubit
+      %q_77 = qco.rx(%cst_0) %qubit1_out_76 : !qco.qubit
+      %q_78 = qco.rx(%cst_1) %qubit0_out_75 : !qco.qubit
+      %q_79 = qco.rz(%cst_2) %q_56 : !qco.qubit
+      %qubit0_out_80, %qubit1_out_81 = qco.rxx(%cst_1) %q_78, %q_79 : !qco.qubit, !qco.qubit
+      %q_82 = qco.rx(%cst_0) %qubit1_out_81 : !qco.qubit
+      %q_83 = qco.rx(%cst_0) %qubit0_out_80 : !qco.qubit
+      %q_84, %b_85 = qco.measure %q_83 : !qco.qubit
+      cbit.store %b_85, %full[%c0] : !cbit.reg<6>
+      %q_86 = qco.reset %q_84 : !qco.qubit
+      %q_87 = qco.rz(%cst_0) %q_86 : !qco.qubit
+      %q_88 = qco.rx(%cst_2) %q_87 : !qco.qubit
+      %q_89 = qco.rz(%cst_0) %q_88 : !qco.qubit
+      %q_90 = qco.rz(%cst_2) %q_51 : !qco.qubit
+      %qubit0_out_91, %qubit1_out_92 = qco.rxx(%cst_1) %q_89, %q_90 : !qco.qubit, !qco.qubit
+      %q_93 = qco.rz(%cst_1) %qubit1_out_92 : !qco.qubit
+      %q_94 = qco.rx(%cst) %q_93 : !qco.qubit
+      %q_95 = qco.rx(%cst_1) %qubit0_out_91 : !qco.qubit
+      %q_96 = qco.rz(%cst_2) %q_52 : !qco.qubit
+      %qubit0_out_97, %qubit1_out_98 = qco.rxx(%cst_1) %q_95, %q_96 : !qco.qubit, !qco.qubit
+      %q_99 = qco.rx(%cst_0) %qubit1_out_98 : !qco.qubit
+      %q_100 = qco.rx(%cst_1) %qubit0_out_97 : !qco.qubit
+      %qubit0_out_101, %qubit1_out_102 = qco.rxx(%cst_1) %q_100, %q_77 : !qco.qubit, !qco.qubit
+      %q_103 = qco.rz(%cst_1) %qubit1_out_102 : !qco.qubit
+      %q_104 = qco.rx(%cst) %q_103 : !qco.qubit
+      %q_105 = qco.rx(%cst_1) %qubit0_out_101 : !qco.qubit
+      %qubit0_out_106, %qubit1_out_107 = qco.rxx(%cst_1) %q_105, %q_82 : !qco.qubit, !qco.qubit
+      %q_108 = qco.rx(%cst_0) %qubit1_out_107 : !qco.qubit
+      %q_109 = qco.rx(%cst_0) %qubit0_out_106 : !qco.qubit
+      %q_110, %b_111 = qco.measure %q_109 : !qco.qubit
+      cbit.store %b_111, %full[%c1] : !cbit.reg<6>
+      %q_112 = qco.reset %q_110 : !qco.qubit
+      %q_113 = qco.rz(%cst_0) %q_112 : !qco.qubit
+      %q_114 = qco.rx(%cst_2) %q_113 : !qco.qubit
+      %q_115 = qco.rz(%cst_0) %q_114 : !qco.qubit
+      %q_116 = qco.rz(%cst_2) %q_50 : !qco.qubit
+      %qubit0_out_117, %qubit1_out_118 = qco.rxx(%cst_1) %q_115, %q_116 : !qco.qubit, !qco.qubit
+      %q_119 = qco.rz(%cst_1) %qubit1_out_118 : !qco.qubit
+      %q_120 = qco.rx(%cst) %q_119 : !qco.qubit
+      %q_121 = qco.rx(%cst_1) %qubit0_out_117 : !qco.qubit
+      %qubit0_out_122, %qubit1_out_123 = qco.rxx(%cst_1) %q_121, %q_99 : !qco.qubit, !qco.qubit
+      %q_124 = qco.rz(%cst_1) %qubit1_out_123 : !qco.qubit
+      %q_125 = qco.rx(%cst) %q_124 : !qco.qubit
+      %q_126 = qco.rx(%cst_1) %qubit0_out_122 : !qco.qubit
+      %qubit0_out_127, %qubit1_out_128 = qco.rxx(%cst_1) %q_126, %q_72 : !qco.qubit, !qco.qubit
+      %q_129 = qco.rz(%cst_1) %qubit1_out_128 : !qco.qubit
+      %q_130 = qco.rx(%cst) %q_129 : !qco.qubit
+      %q_131 = qco.rx(%cst_1) %qubit0_out_127 : !qco.qubit
+      %qubit0_out_132, %qubit1_out_133 = qco.rxx(%cst_1) %q_131, %q_108 : !qco.qubit, !qco.qubit
+      %q_134 = qco.rz(%cst_1) %qubit1_out_133 : !qco.qubit
+      %q_135 = qco.rx(%cst) %q_134 : !qco.qubit
+      %q_136 = qco.rx(%cst_0) %qubit0_out_132 : !qco.qubit
+      %q_137, %b_138 = qco.measure %q_136 : !qco.qubit
+      cbit.store %b_138, %full[%c2] : !cbit.reg<6>
+      %q_139 = qco.reset %q_137 : !qco.qubit
+      %q_140 = qco.rz(%cst_2) %q_139 : !qco.qubit
+      %qubit0_out_141, %qubit1_out_142 = qco.rxx(%cst_1) %q_67, %q_140 : !qco.qubit, !qco.qubit
+      %q_143 = qco.rx(%cst_0) %qubit1_out_142 : !qco.qubit
+      %q_144 = qco.rz(%cst_1) %qubit0_out_141 : !qco.qubit
+      %q_145 = qco.rx(%cst_1) %q_144 : !qco.qubit
+      %qubit0_out_146, %qubit1_out_147 = qco.rxx(%cst_1) %q_130, %q_143 : !qco.qubit, !qco.qubit
+      %q_148 = qco.rx(%cst_0) %qubit1_out_147 : !qco.qubit
+      %q_149 = qco.rx(%cst_1) %qubit0_out_146 : !qco.qubit
+      %qubit0_out_150, %qubit1_out_151 = qco.rxx(%cst_1) %q_104, %q_148 : !qco.qubit, !qco.qubit
+      %q_152 = qco.rx(%cst_0) %qubit1_out_151 : !qco.qubit
+      %q_153 = qco.rx(%cst_1) %qubit0_out_150 : !qco.qubit
+      %qubit0_out_154, %qubit1_out_155 = qco.rxx(%cst_1) %q_135, %q_152 : !qco.qubit, !qco.qubit
+      %q_156 = qco.rx(%cst_0) %qubit1_out_155 : !qco.qubit
+      %q_157 = qco.rz(%cst_2) %q_156 : !qco.qubit
+      %q_158 = qco.rx(%cst_1) %qubit0_out_154 : !qco.qubit
+      %q_159, %b_160 = qco.measure %q_157 : !qco.qubit
+      cbit.store %b_160, %full[%c3] : !cbit.reg<6>
+      %q_161 = qco.reset %q_159 : !qco.qubit
+      %q_162 = qco.rz(%cst_2) %q_161 : !qco.qubit
+      %qubit0_out_163, %qubit1_out_164 = qco.rxx(%cst_1) %q_94, %q_162 : !qco.qubit, !qco.qubit
+      %q_165 = qco.rx(%cst_0) %qubit1_out_164 : !qco.qubit
+      %q_166 = qco.rz(%cst_1) %qubit0_out_163 : !qco.qubit
+      %q_167 = qco.rx(%cst_1) %q_166 : !qco.qubit
+      %qubit0_out_168, %qubit1_out_169 = qco.rxx(%cst_1) %q_125, %q_165 : !qco.qubit, !qco.qubit
+      %q_170 = qco.rx(%cst_0) %qubit1_out_169 : !qco.qubit
+      %q_171 = qco.rx(%cst_1) %qubit0_out_168 : !qco.qubit
+      %qubit0_out_172, %qubit1_out_173 = qco.rxx(%cst_1) %q_153, %q_170 : !qco.qubit, !qco.qubit
+      %q_174 = qco.rx(%cst_0) %qubit1_out_173 : !qco.qubit
+      %q_175 = qco.rz(%cst_1) %qubit0_out_172 : !qco.qubit
+      %q_176 = qco.rx(%cst_1) %q_175 : !qco.qubit
+      %qubit0_out_177, %qubit1_out_178 = qco.rxx(%cst_1) %q_158, %q_174 : !qco.qubit, !qco.qubit
+      %q_179 = qco.rx(%cst_0) %qubit1_out_178 : !qco.qubit
+      %q_180 = qco.rz(%cst_2) %q_179 : !qco.qubit
+      %q_181 = qco.rx(%cst_1) %qubit0_out_177 : !qco.qubit
+      %q_182, %b_183 = qco.measure %q_180 : !qco.qubit
+      cbit.store %b_183, %full[%c4] : !cbit.reg<6>
+      %q_184 = qco.reset %q_182 : !qco.qubit
+      %q_185 = qco.rz(%cst_2) %q_184 : !qco.qubit
+      %qubit0_out_186, %qubit1_out_187 = qco.rxx(%cst_1) %q_120, %q_185 : !qco.qubit, !qco.qubit
+      %q_188 = qco.rx(%cst_0) %qubit1_out_187 : !qco.qubit
+      %q_189 = qco.rz(%cst_1) %qubit0_out_186 : !qco.qubit
+      %q_190 = qco.rx(%cst_1) %q_189 : !qco.qubit
+      %qubit0_out_191, %qubit1_out_192 = qco.rxx(%cst_1) %q_171, %q_188 : !qco.qubit, !qco.qubit
+      %q_193 = qco.rx(%cst_0) %qubit1_out_192 : !qco.qubit
+      %q_194 = qco.rz(%cst_1) %qubit0_out_191 : !qco.qubit
+      %q_195 = qco.rx(%cst_1) %q_194 : !qco.qubit
+      %qubit0_out_196, %qubit1_out_197 = qco.rxx(%cst_1) %q_149, %q_193 : !qco.qubit, !qco.qubit
+      %q_198 = qco.rx(%cst_0) %qubit1_out_197 : !qco.qubit
+      %q_199 = qco.rz(%cst_1) %qubit0_out_196 : !qco.qubit
+      %q_200 = qco.rx(%cst_1) %q_199 : !qco.qubit
+      %qubit0_out_201, %qubit1_out_202 = qco.rxx(%cst_1) %q_181, %q_198 : !qco.qubit, !qco.qubit
+      %q_203 = qco.rx(%cst_0) %qubit1_out_202 : !qco.qubit
+      %q_204 = qco.rz(%cst_2) %q_203 : !qco.qubit
+      %q_205 = qco.rz(%cst_1) %qubit0_out_201 : !qco.qubit
+      %q_206 = qco.rx(%cst_1) %q_205 : !qco.qubit
+      %q_207, %b_208 = qco.measure %q_204 : !qco.qubit
+      cbit.store %b_208, %full[%c5] : !cbit.reg<6>
+      qco.yield %q_190, %q_167, %q_195, %q_145, %q_200, %q_176, %q_206, %q_207, %q_58 : !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit
+    } else args(%q_50 = %q_8, %q_51 = %q_9, %q_52 = %q_10, %q_53 = %q_16, %q_54 = %q_27, %q_55 = %q_33, %q_56 = %q_44, %q_57 = %q_46, %q_58 = %q_47) {
+      %q_59 = qco.reset %q_57 : !qco.qubit
+      %q_60 = qco.rz(%cst_0) %q_59 : !qco.qubit
+      %q_61 = qco.rx(%cst_2) %q_60 : !qco.qubit
+      %q_62 = qco.rz(%cst_0) %q_61 : !qco.qubit
+      %q_63 = qco.reset %q_58 : !qco.qubit
+      %q_64 = qco.rz(%cst_2) %q_51 : !qco.qubit
+      %qubit0_out_65, %qubit1_out_66 = qco.rxx(%cst_1) %q_62, %q_64 : !qco.qubit, !qco.qubit
+      %q_67 = qco.rx(%cst_0) %qubit1_out_66 : !qco.qubit
+      %q_68 = qco.rz(%cst_2) %q_67 : !qco.qubit
+      %q_69 = qco.rx(%cst_1) %qubit0_out_65 : !qco.qubit
+      %q_70 = qco.rz(%cst_2) %q_63 : !qco.qubit
+      %qubit0_out_71, %qubit1_out_72 = qco.rxx(%cst_1) %q_69, %q_70 : !qco.qubit, !qco.qubit
+      %q_73 = qco.rx(%cst_0) %qubit1_out_72 : !qco.qubit
+      %q_74 = qco.rx(%cst_1) %qubit0_out_71 : !qco.qubit
+      %q_75 = qco.rz(%cst_2) %q_52 : !qco.qubit
+      %qubit0_out_76, %qubit1_out_77 = qco.rxx(%cst_1) %q_74, %q_75 : !qco.qubit, !qco.qubit
+      %q_78 = qco.rx(%cst_0) %qubit1_out_77 : !qco.qubit
+      %q_79 = qco.rz(%cst_2) %q_78 : !qco.qubit
+      %q_80 = qco.rx(%cst_1) %qubit0_out_76 : !qco.qubit
+      %q_81 = qco.rz(%cst_2) %q_55 : !qco.qubit
+      %qubit0_out_82, %qubit1_out_83 = qco.rxx(%cst_1) %q_80, %q_81 : !qco.qubit, !qco.qubit
+      %q_84 = qco.rx(%cst_0) %qubit1_out_83 : !qco.qubit
+      %q_85 = qco.rz(%cst_2) %q_84 : !qco.qubit
+      %q_86 = qco.rx(%cst_1) %qubit0_out_82 : !qco.qubit
+      %qubit0_out_87, %qubit1_out_88 = qco.rxx(%cst_1) %q_86, %q_73 : !qco.qubit, !qco.qubit
+      %q_89 = qco.rx(%cst_0) %qubit1_out_88 : !qco.qubit
+      %q_90 = qco.rz(%cst_2) %q_89 : !qco.qubit
+      %q_91 = qco.rx(%cst_1) %qubit0_out_87 : !qco.qubit
+      %q_92 = qco.rz(%cst_2) %q_56 : !qco.qubit
+      %qubit0_out_93, %qubit1_out_94 = qco.rxx(%cst_1) %q_91, %q_92 : !qco.qubit, !qco.qubit
+      %q_95 = qco.rx(%cst_0) %qubit1_out_94 : !qco.qubit
+      %q_96 = qco.rz(%cst_2) %q_95 : !qco.qubit
+      %q_97 = qco.rx(%cst_0) %qubit0_out_93 : !qco.qubit
+      %q_98, %b_99 = qco.measure %q_97 : !qco.qubit
+      cbit.store %b_99, %syn[%c1] : !cbit.reg<6>
+      %q_100, %b_101 = qco.measure %q_90 : !qco.qubit
+      cbit.store %b_101, %flg[%c1] : !cbit.reg<6>
+      %b_102 = cbit.load %syn[%c1] : !cbit.reg<6>
+      %1 = scf.if %b_102 -> (i1) {
+        scf.yield %true : i1
+      } else {
+        %b_104 = cbit.load %flg[%c1] : !cbit.reg<6>
+        scf.yield %b_104 : i1
+      }
+      %linearResults_103:9 = qco.if %1 args(%q_104 = %q_50, %q_105 = %q_68, %q_106 = %q_79, %q_107 = %q_53, %q_108 = %q_54, %q_109 = %q_85, %q_110 = %q_96, %q_111 = %q_98, %q_112 = %q_100) -> (!qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit) {
+        %q_113 = qco.reset %q_111 : !qco.qubit
+        %q_114 = qco.rz(%cst_0) %q_113 : !qco.qubit
+        %q_115 = qco.rx(%cst_2) %q_114 : !qco.qubit
+        %q_116 = qco.rz(%cst_0) %q_115 : !qco.qubit
+        %q_117 = qco.rz(%cst_2) %q_107 : !qco.qubit
+        %qubit0_out_118, %qubit1_out_119 = qco.rxx(%cst_1) %q_116, %q_117 : !qco.qubit, !qco.qubit
+        %q_120 = qco.rz(%cst_1) %qubit1_out_119 : !qco.qubit
+        %q_121 = qco.rx(%cst) %q_120 : !qco.qubit
+        %q_122 = qco.rx(%cst_1) %qubit0_out_118 : !qco.qubit
+        %q_123 = qco.rz(%cst_2) %q_108 : !qco.qubit
+        %qubit0_out_124, %qubit1_out_125 = qco.rxx(%cst_1) %q_122, %q_123 : !qco.qubit, !qco.qubit
+        %q_126 = qco.rx(%cst_0) %qubit1_out_125 : !qco.qubit
+        %q_127 = qco.rx(%cst_1) %qubit0_out_124 : !qco.qubit
+        %q_128 = qco.rz(%cst_2) %q_109 : !qco.qubit
+        %qubit0_out_129, %qubit1_out_130 = qco.rxx(%cst_1) %q_127, %q_128 : !qco.qubit, !qco.qubit
+        %q_131 = qco.rx(%cst_0) %qubit1_out_130 : !qco.qubit
+        %q_132 = qco.rx(%cst_1) %qubit0_out_129 : !qco.qubit
+        %q_133 = qco.rz(%cst_2) %q_110 : !qco.qubit
+        %qubit0_out_134, %qubit1_out_135 = qco.rxx(%cst_1) %q_132, %q_133 : !qco.qubit, !qco.qubit
+        %q_136 = qco.rx(%cst_0) %qubit1_out_135 : !qco.qubit
+        %q_137 = qco.rx(%cst_0) %qubit0_out_134 : !qco.qubit
+        %q_138, %b_139 = qco.measure %q_137 : !qco.qubit
+        cbit.store %b_139, %full[%c0] : !cbit.reg<6>
+        %q_140 = qco.reset %q_138 : !qco.qubit
+        %q_141 = qco.rz(%cst_0) %q_140 : !qco.qubit
+        %q_142 = qco.rx(%cst_2) %q_141 : !qco.qubit
+        %q_143 = qco.rz(%cst_0) %q_142 : !qco.qubit
+        %q_144 = qco.rz(%cst_2) %q_105 : !qco.qubit
+        %qubit0_out_145, %qubit1_out_146 = qco.rxx(%cst_1) %q_143, %q_144 : !qco.qubit, !qco.qubit
+        %q_147 = qco.rz(%cst_1) %qubit1_out_146 : !qco.qubit
+        %q_148 = qco.rx(%cst) %q_147 : !qco.qubit
+        %q_149 = qco.rx(%cst_1) %qubit0_out_145 : !qco.qubit
+        %q_150 = qco.rz(%cst_2) %q_106 : !qco.qubit
+        %qubit0_out_151, %qubit1_out_152 = qco.rxx(%cst_1) %q_149, %q_150 : !qco.qubit, !qco.qubit
+        %q_153 = qco.rx(%cst_0) %qubit1_out_152 : !qco.qubit
+        %q_154 = qco.rx(%cst_1) %qubit0_out_151 : !qco.qubit
+        %qubit0_out_155, %qubit1_out_156 = qco.rxx(%cst_1) %q_154, %q_131 : !qco.qubit, !qco.qubit
+        %q_157 = qco.rz(%cst_1) %qubit1_out_156 : !qco.qubit
+        %q_158 = qco.rx(%cst) %q_157 : !qco.qubit
+        %q_159 = qco.rx(%cst_1) %qubit0_out_155 : !qco.qubit
+        %qubit0_out_160, %qubit1_out_161 = qco.rxx(%cst_1) %q_159, %q_136 : !qco.qubit, !qco.qubit
+        %q_162 = qco.rx(%cst_0) %qubit1_out_161 : !qco.qubit
+        %q_163 = qco.rx(%cst_0) %qubit0_out_160 : !qco.qubit
+        %q_164, %b_165 = qco.measure %q_163 : !qco.qubit
+        cbit.store %b_165, %full[%c1] : !cbit.reg<6>
+        %q_166 = qco.reset %q_164 : !qco.qubit
+        %q_167 = qco.rz(%cst_0) %q_166 : !qco.qubit
+        %q_168 = qco.rx(%cst_2) %q_167 : !qco.qubit
+        %q_169 = qco.rz(%cst_0) %q_168 : !qco.qubit
+        %q_170 = qco.rz(%cst_2) %q_104 : !qco.qubit
+        %qubit0_out_171, %qubit1_out_172 = qco.rxx(%cst_1) %q_169, %q_170 : !qco.qubit, !qco.qubit
+        %q_173 = qco.rz(%cst_1) %qubit1_out_172 : !qco.qubit
+        %q_174 = qco.rx(%cst) %q_173 : !qco.qubit
+        %q_175 = qco.rx(%cst_1) %qubit0_out_171 : !qco.qubit
+        %qubit0_out_176, %qubit1_out_177 = qco.rxx(%cst_1) %q_175, %q_153 : !qco.qubit, !qco.qubit
+        %q_178 = qco.rz(%cst_1) %qubit1_out_177 : !qco.qubit
+        %q_179 = qco.rx(%cst) %q_178 : !qco.qubit
+        %q_180 = qco.rx(%cst_1) %qubit0_out_176 : !qco.qubit
+        %qubit0_out_181, %qubit1_out_182 = qco.rxx(%cst_1) %q_180, %q_126 : !qco.qubit, !qco.qubit
+        %q_183 = qco.rz(%cst_1) %qubit1_out_182 : !qco.qubit
+        %q_184 = qco.rx(%cst) %q_183 : !qco.qubit
+        %q_185 = qco.rx(%cst_1) %qubit0_out_181 : !qco.qubit
+        %qubit0_out_186, %qubit1_out_187 = qco.rxx(%cst_1) %q_185, %q_162 : !qco.qubit, !qco.qubit
+        %q_188 = qco.rz(%cst_1) %qubit1_out_187 : !qco.qubit
+        %q_189 = qco.rx(%cst) %q_188 : !qco.qubit
+        %q_190 = qco.rx(%cst_0) %qubit0_out_186 : !qco.qubit
+        %q_191, %b_192 = qco.measure %q_190 : !qco.qubit
+        cbit.store %b_192, %full[%c2] : !cbit.reg<6>
+        %q_193 = qco.reset %q_191 : !qco.qubit
+        %q_194 = qco.rz(%cst_2) %q_193 : !qco.qubit
+        %qubit0_out_195, %qubit1_out_196 = qco.rxx(%cst_1) %q_121, %q_194 : !qco.qubit, !qco.qubit
+        %q_197 = qco.rx(%cst_0) %qubit1_out_196 : !qco.qubit
+        %q_198 = qco.rz(%cst_1) %qubit0_out_195 : !qco.qubit
+        %q_199 = qco.rx(%cst_1) %q_198 : !qco.qubit
+        %qubit0_out_200, %qubit1_out_201 = qco.rxx(%cst_1) %q_184, %q_197 : !qco.qubit, !qco.qubit
+        %q_202 = qco.rx(%cst_0) %qubit1_out_201 : !qco.qubit
+        %q_203 = qco.rx(%cst_1) %qubit0_out_200 : !qco.qubit
+        %qubit0_out_204, %qubit1_out_205 = qco.rxx(%cst_1) %q_158, %q_202 : !qco.qubit, !qco.qubit
+        %q_206 = qco.rx(%cst_0) %qubit1_out_205 : !qco.qubit
+        %q_207 = qco.rx(%cst_1) %qubit0_out_204 : !qco.qubit
+        %qubit0_out_208, %qubit1_out_209 = qco.rxx(%cst_1) %q_189, %q_206 : !qco.qubit, !qco.qubit
+        %q_210 = qco.rx(%cst_0) %qubit1_out_209 : !qco.qubit
+        %q_211 = qco.rz(%cst_2) %q_210 : !qco.qubit
+        %q_212 = qco.rx(%cst_1) %qubit0_out_208 : !qco.qubit
+        %q_213, %b_214 = qco.measure %q_211 : !qco.qubit
+        cbit.store %b_214, %full[%c3] : !cbit.reg<6>
+        %q_215 = qco.reset %q_213 : !qco.qubit
+        %q_216 = qco.rz(%cst_2) %q_215 : !qco.qubit
+        %qubit0_out_217, %qubit1_out_218 = qco.rxx(%cst_1) %q_148, %q_216 : !qco.qubit, !qco.qubit
+        %q_219 = qco.rx(%cst_0) %qubit1_out_218 : !qco.qubit
+        %q_220 = qco.rz(%cst_1) %qubit0_out_217 : !qco.qubit
+        %q_221 = qco.rx(%cst_1) %q_220 : !qco.qubit
+        %qubit0_out_222, %qubit1_out_223 = qco.rxx(%cst_1) %q_179, %q_219 : !qco.qubit, !qco.qubit
+        %q_224 = qco.rx(%cst_0) %qubit1_out_223 : !qco.qubit
+        %q_225 = qco.rx(%cst_1) %qubit0_out_222 : !qco.qubit
+        %qubit0_out_226, %qubit1_out_227 = qco.rxx(%cst_1) %q_207, %q_224 : !qco.qubit, !qco.qubit
+        %q_228 = qco.rx(%cst_0) %qubit1_out_227 : !qco.qubit
+        %q_229 = qco.rz(%cst_1) %qubit0_out_226 : !qco.qubit
+        %q_230 = qco.rx(%cst_1) %q_229 : !qco.qubit
+        %qubit0_out_231, %qubit1_out_232 = qco.rxx(%cst_1) %q_212, %q_228 : !qco.qubit, !qco.qubit
+        %q_233 = qco.rx(%cst_0) %qubit1_out_232 : !qco.qubit
+        %q_234 = qco.rz(%cst_2) %q_233 : !qco.qubit
+        %q_235 = qco.rx(%cst_1) %qubit0_out_231 : !qco.qubit
+        %q_236, %b_237 = qco.measure %q_234 : !qco.qubit
+        cbit.store %b_237, %full[%c4] : !cbit.reg<6>
+        %q_238 = qco.reset %q_236 : !qco.qubit
+        %q_239 = qco.rz(%cst_2) %q_238 : !qco.qubit
+        %qubit0_out_240, %qubit1_out_241 = qco.rxx(%cst_1) %q_174, %q_239 : !qco.qubit, !qco.qubit
+        %q_242 = qco.rx(%cst_0) %qubit1_out_241 : !qco.qubit
+        %q_243 = qco.rz(%cst_1) %qubit0_out_240 : !qco.qubit
+        %q_244 = qco.rx(%cst_1) %q_243 : !qco.qubit
+        %qubit0_out_245, %qubit1_out_246 = qco.rxx(%cst_1) %q_225, %q_242 : !qco.qubit, !qco.qubit
+        %q_247 = qco.rx(%cst_0) %qubit1_out_246 : !qco.qubit
+        %q_248 = qco.rz(%cst_1) %qubit0_out_245 : !qco.qubit
+        %q_249 = qco.rx(%cst_1) %q_248 : !qco.qubit
+        %qubit0_out_250, %qubit1_out_251 = qco.rxx(%cst_1) %q_203, %q_247 : !qco.qubit, !qco.qubit
+        %q_252 = qco.rx(%cst_0) %qubit1_out_251 : !qco.qubit
+        %q_253 = qco.rz(%cst_1) %qubit0_out_250 : !qco.qubit
+        %q_254 = qco.rx(%cst_1) %q_253 : !qco.qubit
+        %qubit0_out_255, %qubit1_out_256 = qco.rxx(%cst_1) %q_235, %q_252 : !qco.qubit, !qco.qubit
+        %q_257 = qco.rx(%cst_0) %qubit1_out_256 : !qco.qubit
+        %q_258 = qco.rz(%cst_2) %q_257 : !qco.qubit
+        %q_259 = qco.rz(%cst_1) %qubit0_out_255 : !qco.qubit
+        %q_260 = qco.rx(%cst_1) %q_259 : !qco.qubit
+        %q_261, %b_262 = qco.measure %q_258 : !qco.qubit
+        cbit.store %b_262, %full[%c5] : !cbit.reg<6>
+        qco.yield %q_244, %q_221, %q_249, %q_199, %q_254, %q_230, %q_260, %q_261, %q_112 : !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit
+      } else args(%q_104 = %q_50, %q_105 = %q_68, %q_106 = %q_79, %q_107 = %q_53, %q_108 = %q_54, %q_109 = %q_85, %q_110 = %q_96, %q_111 = %q_98, %q_112 = %q_100) {
+        %q_113 = qco.reset %q_111 : !qco.qubit
+        %q_114 = qco.rz(%cst_0) %q_113 : !qco.qubit
+        %q_115 = qco.rx(%cst_2) %q_114 : !qco.qubit
+        %q_116 = qco.rz(%cst_0) %q_115 : !qco.qubit
+        %q_117 = qco.reset %q_112 : !qco.qubit
+        %q_118 = qco.rz(%cst_2) %q_104 : !qco.qubit
+        %qubit0_out_119, %qubit1_out_120 = qco.rxx(%cst_1) %q_116, %q_118 : !qco.qubit, !qco.qubit
+        %q_121 = qco.rx(%cst_0) %qubit1_out_120 : !qco.qubit
+        %q_122 = qco.rz(%cst_2) %q_121 : !qco.qubit
+        %q_123 = qco.rx(%cst_1) %qubit0_out_119 : !qco.qubit
+        %q_124 = qco.rz(%cst_2) %q_117 : !qco.qubit
+        %qubit0_out_125, %qubit1_out_126 = qco.rxx(%cst_1) %q_123, %q_124 : !qco.qubit, !qco.qubit
+        %q_127 = qco.rx(%cst_0) %qubit1_out_126 : !qco.qubit
+        %q_128 = qco.rx(%cst_1) %qubit0_out_125 : !qco.qubit
+        %q_129 = qco.rz(%cst_2) %q_106 : !qco.qubit
+        %qubit0_out_130, %qubit1_out_131 = qco.rxx(%cst_1) %q_128, %q_129 : !qco.qubit, !qco.qubit
+        %q_132 = qco.rx(%cst_0) %qubit1_out_131 : !qco.qubit
+        %q_133 = qco.rz(%cst_2) %q_132 : !qco.qubit
+        %q_134 = qco.rx(%cst_1) %qubit0_out_130 : !qco.qubit
+        %q_135 = qco.rz(%cst_2) %q_108 : !qco.qubit
+        %qubit0_out_136, %qubit1_out_137 = qco.rxx(%cst_1) %q_134, %q_135 : !qco.qubit, !qco.qubit
+        %q_138 = qco.rx(%cst_0) %qubit1_out_137 : !qco.qubit
+        %q_139 = qco.rz(%cst_2) %q_138 : !qco.qubit
+        %q_140 = qco.rx(%cst_1) %qubit0_out_136 : !qco.qubit
+        %qubit0_out_141, %qubit1_out_142 = qco.rxx(%cst_1) %q_140, %q_127 : !qco.qubit, !qco.qubit
+        %q_143 = qco.rx(%cst_0) %qubit1_out_142 : !qco.qubit
+        %q_144 = qco.rz(%cst_2) %q_143 : !qco.qubit
+        %q_145 = qco.rx(%cst_1) %qubit0_out_141 : !qco.qubit
+        %q_146 = qco.rz(%cst_2) %q_110 : !qco.qubit
+        %qubit0_out_147, %qubit1_out_148 = qco.rxx(%cst_1) %q_145, %q_146 : !qco.qubit, !qco.qubit
+        %q_149 = qco.rx(%cst_0) %qubit1_out_148 : !qco.qubit
+        %q_150 = qco.rz(%cst_2) %q_149 : !qco.qubit
+        %q_151 = qco.rx(%cst_0) %qubit0_out_147 : !qco.qubit
+        %q_152, %b_153 = qco.measure %q_151 : !qco.qubit
+        cbit.store %b_153, %syn[%c2] : !cbit.reg<6>
+        %q_154, %b_155 = qco.measure %q_144 : !qco.qubit
+        cbit.store %b_155, %flg[%c2] : !cbit.reg<6>
+        %b_156 = cbit.load %syn[%c2] : !cbit.reg<6>
+        %2 = scf.if %b_156 -> (i1) {
+          scf.yield %true : i1
+        } else {
+          %b_158 = cbit.load %flg[%c2] : !cbit.reg<6>
+          scf.yield %b_158 : i1
+        }
+        %linearResults_157:9 = qco.if %2 args(%q_158 = %q_122, %q_159 = %q_105, %q_160 = %q_133, %q_161 = %q_107, %q_162 = %q_139, %q_163 = %q_109, %q_164 = %q_150, %q_165 = %q_152, %q_166 = %q_154) -> (!qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit) {
+          %q_167 = qco.reset %q_165 : !qco.qubit
+          %q_168 = qco.rz(%cst_0) %q_167 : !qco.qubit
+          %q_169 = qco.rx(%cst_2) %q_168 : !qco.qubit
+          %q_170 = qco.rz(%cst_0) %q_169 : !qco.qubit
+          %q_171 = qco.rz(%cst_2) %q_161 : !qco.qubit
+          %qubit0_out_172, %qubit1_out_173 = qco.rxx(%cst_1) %q_170, %q_171 : !qco.qubit, !qco.qubit
+          %q_174 = qco.rz(%cst_1) %qubit1_out_173 : !qco.qubit
+          %q_175 = qco.rx(%cst) %q_174 : !qco.qubit
+          %q_176 = qco.rx(%cst_1) %qubit0_out_172 : !qco.qubit
+          %q_177 = qco.rz(%cst_2) %q_162 : !qco.qubit
+          %qubit0_out_178, %qubit1_out_179 = qco.rxx(%cst_1) %q_176, %q_177 : !qco.qubit, !qco.qubit
+          %q_180 = qco.rx(%cst_0) %qubit1_out_179 : !qco.qubit
+          %q_181 = qco.rx(%cst_1) %qubit0_out_178 : !qco.qubit
+          %q_182 = qco.rz(%cst_2) %q_163 : !qco.qubit
+          %qubit0_out_183, %qubit1_out_184 = qco.rxx(%cst_1) %q_181, %q_182 : !qco.qubit, !qco.qubit
+          %q_185 = qco.rx(%cst_0) %qubit1_out_184 : !qco.qubit
+          %q_186 = qco.rx(%cst_1) %qubit0_out_183 : !qco.qubit
+          %q_187 = qco.rz(%cst_2) %q_164 : !qco.qubit
+          %qubit0_out_188, %qubit1_out_189 = qco.rxx(%cst_1) %q_186, %q_187 : !qco.qubit, !qco.qubit
+          %q_190 = qco.rx(%cst_0) %qubit1_out_189 : !qco.qubit
+          %q_191 = qco.rx(%cst_0) %qubit0_out_188 : !qco.qubit
+          %q_192, %b_193 = qco.measure %q_191 : !qco.qubit
+          cbit.store %b_193, %full[%c0] : !cbit.reg<6>
+          %q_194 = qco.reset %q_192 : !qco.qubit
+          %q_195 = qco.rz(%cst_0) %q_194 : !qco.qubit
+          %q_196 = qco.rx(%cst_2) %q_195 : !qco.qubit
+          %q_197 = qco.rz(%cst_0) %q_196 : !qco.qubit
+          %q_198 = qco.rz(%cst_2) %q_159 : !qco.qubit
+          %qubit0_out_199, %qubit1_out_200 = qco.rxx(%cst_1) %q_197, %q_198 : !qco.qubit, !qco.qubit
+          %q_201 = qco.rz(%cst_1) %qubit1_out_200 : !qco.qubit
+          %q_202 = qco.rx(%cst) %q_201 : !qco.qubit
+          %q_203 = qco.rx(%cst_1) %qubit0_out_199 : !qco.qubit
+          %q_204 = qco.rz(%cst_2) %q_160 : !qco.qubit
+          %qubit0_out_205, %qubit1_out_206 = qco.rxx(%cst_1) %q_203, %q_204 : !qco.qubit, !qco.qubit
+          %q_207 = qco.rx(%cst_0) %qubit1_out_206 : !qco.qubit
+          %q_208 = qco.rx(%cst_1) %qubit0_out_205 : !qco.qubit
+          %qubit0_out_209, %qubit1_out_210 = qco.rxx(%cst_1) %q_208, %q_185 : !qco.qubit, !qco.qubit
+          %q_211 = qco.rz(%cst_1) %qubit1_out_210 : !qco.qubit
+          %q_212 = qco.rx(%cst) %q_211 : !qco.qubit
+          %q_213 = qco.rx(%cst_1) %qubit0_out_209 : !qco.qubit
+          %qubit0_out_214, %qubit1_out_215 = qco.rxx(%cst_1) %q_213, %q_190 : !qco.qubit, !qco.qubit
+          %q_216 = qco.rx(%cst_0) %qubit1_out_215 : !qco.qubit
+          %q_217 = qco.rx(%cst_0) %qubit0_out_214 : !qco.qubit
+          %q_218, %b_219 = qco.measure %q_217 : !qco.qubit
+          cbit.store %b_219, %full[%c1] : !cbit.reg<6>
+          %q_220 = qco.reset %q_218 : !qco.qubit
+          %q_221 = qco.rz(%cst_0) %q_220 : !qco.qubit
+          %q_222 = qco.rx(%cst_2) %q_221 : !qco.qubit
+          %q_223 = qco.rz(%cst_0) %q_222 : !qco.qubit
+          %q_224 = qco.rz(%cst_2) %q_158 : !qco.qubit
+          %qubit0_out_225, %qubit1_out_226 = qco.rxx(%cst_1) %q_223, %q_224 : !qco.qubit, !qco.qubit
+          %q_227 = qco.rz(%cst_1) %qubit1_out_226 : !qco.qubit
+          %q_228 = qco.rx(%cst) %q_227 : !qco.qubit
+          %q_229 = qco.rx(%cst_1) %qubit0_out_225 : !qco.qubit
+          %qubit0_out_230, %qubit1_out_231 = qco.rxx(%cst_1) %q_229, %q_207 : !qco.qubit, !qco.qubit
+          %q_232 = qco.rz(%cst_1) %qubit1_out_231 : !qco.qubit
+          %q_233 = qco.rx(%cst) %q_232 : !qco.qubit
+          %q_234 = qco.rx(%cst_1) %qubit0_out_230 : !qco.qubit
+          %qubit0_out_235, %qubit1_out_236 = qco.rxx(%cst_1) %q_234, %q_180 : !qco.qubit, !qco.qubit
+          %q_237 = qco.rz(%cst_1) %qubit1_out_236 : !qco.qubit
+          %q_238 = qco.rx(%cst) %q_237 : !qco.qubit
+          %q_239 = qco.rx(%cst_1) %qubit0_out_235 : !qco.qubit
+          %qubit0_out_240, %qubit1_out_241 = qco.rxx(%cst_1) %q_239, %q_216 : !qco.qubit, !qco.qubit
+          %q_242 = qco.rz(%cst_1) %qubit1_out_241 : !qco.qubit
+          %q_243 = qco.rx(%cst) %q_242 : !qco.qubit
+          %q_244 = qco.rx(%cst_0) %qubit0_out_240 : !qco.qubit
+          %q_245, %b_246 = qco.measure %q_244 : !qco.qubit
+          cbit.store %b_246, %full[%c2] : !cbit.reg<6>
+          %q_247 = qco.reset %q_245 : !qco.qubit
+          %q_248 = qco.rz(%cst_2) %q_247 : !qco.qubit
+          %qubit0_out_249, %qubit1_out_250 = qco.rxx(%cst_1) %q_175, %q_248 : !qco.qubit, !qco.qubit
+          %q_251 = qco.rx(%cst_0) %qubit1_out_250 : !qco.qubit
+          %q_252 = qco.rz(%cst_1) %qubit0_out_249 : !qco.qubit
+          %q_253 = qco.rx(%cst_1) %q_252 : !qco.qubit
+          %qubit0_out_254, %qubit1_out_255 = qco.rxx(%cst_1) %q_238, %q_251 : !qco.qubit, !qco.qubit
+          %q_256 = qco.rx(%cst_0) %qubit1_out_255 : !qco.qubit
+          %q_257 = qco.rx(%cst_1) %qubit0_out_254 : !qco.qubit
+          %qubit0_out_258, %qubit1_out_259 = qco.rxx(%cst_1) %q_212, %q_256 : !qco.qubit, !qco.qubit
+          %q_260 = qco.rx(%cst_0) %qubit1_out_259 : !qco.qubit
+          %q_261 = qco.rx(%cst_1) %qubit0_out_258 : !qco.qubit
+          %qubit0_out_262, %qubit1_out_263 = qco.rxx(%cst_1) %q_243, %q_260 : !qco.qubit, !qco.qubit
+          %q_264 = qco.rx(%cst_0) %qubit1_out_263 : !qco.qubit
+          %q_265 = qco.rz(%cst_2) %q_264 : !qco.qubit
+          %q_266 = qco.rx(%cst_1) %qubit0_out_262 : !qco.qubit
+          %q_267, %b_268 = qco.measure %q_265 : !qco.qubit
+          cbit.store %b_268, %full[%c3] : !cbit.reg<6>
+          %q_269 = qco.reset %q_267 : !qco.qubit
+          %q_270 = qco.rz(%cst_2) %q_269 : !qco.qubit
+          %qubit0_out_271, %qubit1_out_272 = qco.rxx(%cst_1) %q_202, %q_270 : !qco.qubit, !qco.qubit
+          %q_273 = qco.rx(%cst_0) %qubit1_out_272 : !qco.qubit
+          %q_274 = qco.rz(%cst_1) %qubit0_out_271 : !qco.qubit
+          %q_275 = qco.rx(%cst_1) %q_274 : !qco.qubit
+          %qubit0_out_276, %qubit1_out_277 = qco.rxx(%cst_1) %q_233, %q_273 : !qco.qubit, !qco.qubit
+          %q_278 = qco.rx(%cst_0) %qubit1_out_277 : !qco.qubit
+          %q_279 = qco.rx(%cst_1) %qubit0_out_276 : !qco.qubit
+          %qubit0_out_280, %qubit1_out_281 = qco.rxx(%cst_1) %q_261, %q_278 : !qco.qubit, !qco.qubit
+          %q_282 = qco.rx(%cst_0) %qubit1_out_281 : !qco.qubit
+          %q_283 = qco.rz(%cst_1) %qubit0_out_280 : !qco.qubit
+          %q_284 = qco.rx(%cst_1) %q_283 : !qco.qubit
+          %qubit0_out_285, %qubit1_out_286 = qco.rxx(%cst_1) %q_266, %q_282 : !qco.qubit, !qco.qubit
+          %q_287 = qco.rx(%cst_0) %qubit1_out_286 : !qco.qubit
+          %q_288 = qco.rz(%cst_2) %q_287 : !qco.qubit
+          %q_289 = qco.rx(%cst_1) %qubit0_out_285 : !qco.qubit
+          %q_290, %b_291 = qco.measure %q_288 : !qco.qubit
+          cbit.store %b_291, %full[%c4] : !cbit.reg<6>
+          %q_292 = qco.reset %q_290 : !qco.qubit
+          %q_293 = qco.rz(%cst_2) %q_292 : !qco.qubit
+          %qubit0_out_294, %qubit1_out_295 = qco.rxx(%cst_1) %q_228, %q_293 : !qco.qubit, !qco.qubit
+          %q_296 = qco.rx(%cst_0) %qubit1_out_295 : !qco.qubit
+          %q_297 = qco.rz(%cst_1) %qubit0_out_294 : !qco.qubit
+          %q_298 = qco.rx(%cst_1) %q_297 : !qco.qubit
+          %qubit0_out_299, %qubit1_out_300 = qco.rxx(%cst_1) %q_279, %q_296 : !qco.qubit, !qco.qubit
+          %q_301 = qco.rx(%cst_0) %qubit1_out_300 : !qco.qubit
+          %q_302 = qco.rz(%cst_1) %qubit0_out_299 : !qco.qubit
+          %q_303 = qco.rx(%cst_1) %q_302 : !qco.qubit
+          %qubit0_out_304, %qubit1_out_305 = qco.rxx(%cst_1) %q_257, %q_301 : !qco.qubit, !qco.qubit
+          %q_306 = qco.rx(%cst_0) %qubit1_out_305 : !qco.qubit
+          %q_307 = qco.rz(%cst_1) %qubit0_out_304 : !qco.qubit
+          %q_308 = qco.rx(%cst_1) %q_307 : !qco.qubit
+          %qubit0_out_309, %qubit1_out_310 = qco.rxx(%cst_1) %q_289, %q_306 : !qco.qubit, !qco.qubit
+          %q_311 = qco.rx(%cst_0) %qubit1_out_310 : !qco.qubit
+          %q_312 = qco.rz(%cst_2) %q_311 : !qco.qubit
+          %q_313 = qco.rz(%cst_1) %qubit0_out_309 : !qco.qubit
+          %q_314 = qco.rx(%cst_1) %q_313 : !qco.qubit
+          %q_315, %b_316 = qco.measure %q_312 : !qco.qubit
+          cbit.store %b_316, %full[%c5] : !cbit.reg<6>
+          qco.yield %q_298, %q_275, %q_303, %q_253, %q_308, %q_284, %q_314, %q_315, %q_166 : !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit
+        } else args(%q_158 = %q_122, %q_159 = %q_105, %q_160 = %q_133, %q_161 = %q_107, %q_162 = %q_139, %q_163 = %q_109, %q_164 = %q_150, %q_165 = %q_152, %q_166 = %q_154) {
+          %q_167 = qco.reset %q_165 : !qco.qubit
+          %q_168 = qco.reset %q_166 : !qco.qubit
+          %q_169 = qco.rz(%cst_0) %q_168 : !qco.qubit
+          %q_170 = qco.rx(%cst_2) %q_169 : !qco.qubit
+          %q_171 = qco.rz(%cst_0) %q_170 : !qco.qubit
+          %q_172 = qco.rz(%cst_2) %q_167 : !qco.qubit
+          %q_173 = qco.rz(%cst_1) %q_161 : !qco.qubit
+          %q_174 = qco.rx(%cst_0) %q_173 : !qco.qubit
+          %q_175 = qco.rz(%cst_0) %q_174 : !qco.qubit
+          %qubit0_out_176, %qubit1_out_177 = qco.rxx(%cst_1) %q_175, %q_172 : !qco.qubit, !qco.qubit
+          %q_178 = qco.rx(%cst_0) %qubit1_out_177 : !qco.qubit
+          %q_179 = qco.rz(%cst_1) %qubit0_out_176 : !qco.qubit
+          %q_180 = qco.rx(%cst_1) %q_179 : !qco.qubit
+          %qubit0_out_181, %qubit1_out_182 = qco.rxx(%cst_1) %q_171, %q_178 : !qco.qubit, !qco.qubit
+          %q_183 = qco.rx(%cst_0) %qubit1_out_182 : !qco.qubit
+          %q_184 = qco.rx(%cst_1) %qubit0_out_181 : !qco.qubit
+          %q_185 = qco.rz(%cst_1) %q_162 : !qco.qubit
+          %q_186 = qco.rx(%cst_0) %q_185 : !qco.qubit
+          %q_187 = qco.rz(%cst_0) %q_186 : !qco.qubit
+          %qubit0_out_188, %qubit1_out_189 = qco.rxx(%cst_1) %q_187, %q_183 : !qco.qubit, !qco.qubit
+          %q_190 = qco.rx(%cst_0) %qubit1_out_189 : !qco.qubit
+          %q_191 = qco.rz(%cst_1) %qubit0_out_188 : !qco.qubit
+          %q_192 = qco.rx(%cst_1) %q_191 : !qco.qubit
+          %q_193 = qco.rz(%cst_1) %q_163 : !qco.qubit
+          %q_194 = qco.rx(%cst_0) %q_193 : !qco.qubit
+          %q_195 = qco.rz(%cst_0) %q_194 : !qco.qubit
+          %qubit0_out_196, %qubit1_out_197 = qco.rxx(%cst_1) %q_195, %q_190 : !qco.qubit, !qco.qubit
+          %q_198 = qco.rx(%cst_0) %qubit1_out_197 : !qco.qubit
+          %q_199 = qco.rz(%cst_1) %qubit0_out_196 : !qco.qubit
+          %q_200 = qco.rx(%cst_1) %q_199 : !qco.qubit
+          %qubit0_out_201, %qubit1_out_202 = qco.rxx(%cst_1) %q_184, %q_198 : !qco.qubit, !qco.qubit
+          %q_203 = qco.rx(%cst_0) %qubit1_out_202 : !qco.qubit
+          %q_204 = qco.rx(%cst_0) %qubit0_out_201 : !qco.qubit
+          %q_205 = qco.rz(%cst_1) %q_164 : !qco.qubit
+          %q_206 = qco.rx(%cst_0) %q_205 : !qco.qubit
+          %q_207 = qco.rz(%cst_0) %q_206 : !qco.qubit
+          %qubit0_out_208, %qubit1_out_209 = qco.rxx(%cst_1) %q_207, %q_203 : !qco.qubit, !qco.qubit
+          %q_210 = qco.rx(%cst_0) %qubit1_out_209 : !qco.qubit
+          %q_211 = qco.rz(%cst_2) %q_210 : !qco.qubit
+          %q_212 = qco.rz(%cst_1) %qubit0_out_208 : !qco.qubit
+          %q_213 = qco.rx(%cst_1) %q_212 : !qco.qubit
+          %q_214, %b_215 = qco.measure %q_211 : !qco.qubit
+          cbit.store %b_215, %syn[%c3] : !cbit.reg<6>
+          %q_216, %b_217 = qco.measure %q_204 : !qco.qubit
+          cbit.store %b_217, %flg[%c3] : !cbit.reg<6>
+          %b_218 = cbit.load %syn[%c3] : !cbit.reg<6>
+          %3 = scf.if %b_218 -> (i1) {
+            scf.yield %true : i1
+          } else {
+            %b_220 = cbit.load %flg[%c3] : !cbit.reg<6>
+            scf.yield %b_220 : i1
+          }
+          %linearResults_219:9 = qco.if %3 args(%q_220 = %q_158, %q_221 = %q_159, %q_222 = %q_160, %q_223 = %q_180, %q_224 = %q_192, %q_225 = %q_200, %q_226 = %q_213, %q_227 = %q_214, %q_228 = %q_216) -> (!qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit) {
+            %q_229 = qco.reset %q_227 : !qco.qubit
+            %q_230 = qco.rz(%cst_0) %q_229 : !qco.qubit
+            %q_231 = qco.rx(%cst_2) %q_230 : !qco.qubit
+            %q_232 = qco.rz(%cst_0) %q_231 : !qco.qubit
+            %q_233 = qco.rz(%cst_2) %q_223 : !qco.qubit
+            %qubit0_out_234, %qubit1_out_235 = qco.rxx(%cst_1) %q_232, %q_233 : !qco.qubit, !qco.qubit
+            %q_236 = qco.rz(%cst_1) %qubit1_out_235 : !qco.qubit
+            %q_237 = qco.rx(%cst) %q_236 : !qco.qubit
+            %q_238 = qco.rx(%cst_1) %qubit0_out_234 : !qco.qubit
+            %q_239 = qco.rz(%cst_2) %q_224 : !qco.qubit
+            %qubit0_out_240, %qubit1_out_241 = qco.rxx(%cst_1) %q_238, %q_239 : !qco.qubit, !qco.qubit
+            %q_242 = qco.rx(%cst_0) %qubit1_out_241 : !qco.qubit
+            %q_243 = qco.rx(%cst_1) %qubit0_out_240 : !qco.qubit
+            %q_244 = qco.rz(%cst_2) %q_225 : !qco.qubit
+            %qubit0_out_245, %qubit1_out_246 = qco.rxx(%cst_1) %q_243, %q_244 : !qco.qubit, !qco.qubit
+            %q_247 = qco.rx(%cst_0) %qubit1_out_246 : !qco.qubit
+            %q_248 = qco.rx(%cst_1) %qubit0_out_245 : !qco.qubit
+            %q_249 = qco.rz(%cst_2) %q_226 : !qco.qubit
+            %qubit0_out_250, %qubit1_out_251 = qco.rxx(%cst_1) %q_248, %q_249 : !qco.qubit, !qco.qubit
+            %q_252 = qco.rx(%cst_0) %qubit1_out_251 : !qco.qubit
+            %q_253 = qco.rx(%cst_0) %qubit0_out_250 : !qco.qubit
+            %q_254, %b_255 = qco.measure %q_253 : !qco.qubit
+            cbit.store %b_255, %full[%c0] : !cbit.reg<6>
+            %q_256 = qco.reset %q_254 : !qco.qubit
+            %q_257 = qco.rz(%cst_0) %q_256 : !qco.qubit
+            %q_258 = qco.rx(%cst_2) %q_257 : !qco.qubit
+            %q_259 = qco.rz(%cst_0) %q_258 : !qco.qubit
+            %q_260 = qco.rz(%cst_2) %q_221 : !qco.qubit
+            %qubit0_out_261, %qubit1_out_262 = qco.rxx(%cst_1) %q_259, %q_260 : !qco.qubit, !qco.qubit
+            %q_263 = qco.rz(%cst_1) %qubit1_out_262 : !qco.qubit
+            %q_264 = qco.rx(%cst) %q_263 : !qco.qubit
+            %q_265 = qco.rx(%cst_1) %qubit0_out_261 : !qco.qubit
+            %q_266 = qco.rz(%cst_2) %q_222 : !qco.qubit
+            %qubit0_out_267, %qubit1_out_268 = qco.rxx(%cst_1) %q_265, %q_266 : !qco.qubit, !qco.qubit
+            %q_269 = qco.rx(%cst_0) %qubit1_out_268 : !qco.qubit
+            %q_270 = qco.rx(%cst_1) %qubit0_out_267 : !qco.qubit
+            %qubit0_out_271, %qubit1_out_272 = qco.rxx(%cst_1) %q_270, %q_247 : !qco.qubit, !qco.qubit
+            %q_273 = qco.rz(%cst_1) %qubit1_out_272 : !qco.qubit
+            %q_274 = qco.rx(%cst) %q_273 : !qco.qubit
+            %q_275 = qco.rx(%cst_1) %qubit0_out_271 : !qco.qubit
+            %qubit0_out_276, %qubit1_out_277 = qco.rxx(%cst_1) %q_275, %q_252 : !qco.qubit, !qco.qubit
+            %q_278 = qco.rx(%cst_0) %qubit1_out_277 : !qco.qubit
+            %q_279 = qco.rx(%cst_0) %qubit0_out_276 : !qco.qubit
+            %q_280, %b_281 = qco.measure %q_279 : !qco.qubit
+            cbit.store %b_281, %full[%c1] : !cbit.reg<6>
+            %q_282 = qco.reset %q_280 : !qco.qubit
+            %q_283 = qco.rz(%cst_0) %q_282 : !qco.qubit
+            %q_284 = qco.rx(%cst_2) %q_283 : !qco.qubit
+            %q_285 = qco.rz(%cst_0) %q_284 : !qco.qubit
+            %q_286 = qco.rz(%cst_2) %q_220 : !qco.qubit
+            %qubit0_out_287, %qubit1_out_288 = qco.rxx(%cst_1) %q_285, %q_286 : !qco.qubit, !qco.qubit
+            %q_289 = qco.rz(%cst_1) %qubit1_out_288 : !qco.qubit
+            %q_290 = qco.rx(%cst) %q_289 : !qco.qubit
+            %q_291 = qco.rx(%cst_1) %qubit0_out_287 : !qco.qubit
+            %qubit0_out_292, %qubit1_out_293 = qco.rxx(%cst_1) %q_291, %q_269 : !qco.qubit, !qco.qubit
+            %q_294 = qco.rz(%cst_1) %qubit1_out_293 : !qco.qubit
+            %q_295 = qco.rx(%cst) %q_294 : !qco.qubit
+            %q_296 = qco.rx(%cst_1) %qubit0_out_292 : !qco.qubit
+            %qubit0_out_297, %qubit1_out_298 = qco.rxx(%cst_1) %q_296, %q_242 : !qco.qubit, !qco.qubit
+            %q_299 = qco.rz(%cst_1) %qubit1_out_298 : !qco.qubit
+            %q_300 = qco.rx(%cst) %q_299 : !qco.qubit
+            %q_301 = qco.rx(%cst_1) %qubit0_out_297 : !qco.qubit
+            %qubit0_out_302, %qubit1_out_303 = qco.rxx(%cst_1) %q_301, %q_278 : !qco.qubit, !qco.qubit
+            %q_304 = qco.rz(%cst_1) %qubit1_out_303 : !qco.qubit
+            %q_305 = qco.rx(%cst) %q_304 : !qco.qubit
+            %q_306 = qco.rx(%cst_0) %qubit0_out_302 : !qco.qubit
+            %q_307, %b_308 = qco.measure %q_306 : !qco.qubit
+            cbit.store %b_308, %full[%c2] : !cbit.reg<6>
+            %q_309 = qco.reset %q_307 : !qco.qubit
+            %q_310 = qco.rz(%cst_2) %q_309 : !qco.qubit
+            %qubit0_out_311, %qubit1_out_312 = qco.rxx(%cst_1) %q_237, %q_310 : !qco.qubit, !qco.qubit
+            %q_313 = qco.rx(%cst_0) %qubit1_out_312 : !qco.qubit
+            %q_314 = qco.rz(%cst_1) %qubit0_out_311 : !qco.qubit
+            %q_315 = qco.rx(%cst_1) %q_314 : !qco.qubit
+            %qubit0_out_316, %qubit1_out_317 = qco.rxx(%cst_1) %q_300, %q_313 : !qco.qubit, !qco.qubit
+            %q_318 = qco.rx(%cst_0) %qubit1_out_317 : !qco.qubit
+            %q_319 = qco.rx(%cst_1) %qubit0_out_316 : !qco.qubit
+            %qubit0_out_320, %qubit1_out_321 = qco.rxx(%cst_1) %q_274, %q_318 : !qco.qubit, !qco.qubit
+            %q_322 = qco.rx(%cst_0) %qubit1_out_321 : !qco.qubit
+            %q_323 = qco.rx(%cst_1) %qubit0_out_320 : !qco.qubit
+            %qubit0_out_324, %qubit1_out_325 = qco.rxx(%cst_1) %q_305, %q_322 : !qco.qubit, !qco.qubit
+            %q_326 = qco.rx(%cst_0) %qubit1_out_325 : !qco.qubit
+            %q_327 = qco.rz(%cst_2) %q_326 : !qco.qubit
+            %q_328 = qco.rx(%cst_1) %qubit0_out_324 : !qco.qubit
+            %q_329, %b_330 = qco.measure %q_327 : !qco.qubit
+            cbit.store %b_330, %full[%c3] : !cbit.reg<6>
+            %q_331 = qco.reset %q_329 : !qco.qubit
+            %q_332 = qco.rz(%cst_2) %q_331 : !qco.qubit
+            %qubit0_out_333, %qubit1_out_334 = qco.rxx(%cst_1) %q_264, %q_332 : !qco.qubit, !qco.qubit
+            %q_335 = qco.rx(%cst_0) %qubit1_out_334 : !qco.qubit
+            %q_336 = qco.rz(%cst_1) %qubit0_out_333 : !qco.qubit
+            %q_337 = qco.rx(%cst_1) %q_336 : !qco.qubit
+            %qubit0_out_338, %qubit1_out_339 = qco.rxx(%cst_1) %q_295, %q_335 : !qco.qubit, !qco.qubit
+            %q_340 = qco.rx(%cst_0) %qubit1_out_339 : !qco.qubit
+            %q_341 = qco.rx(%cst_1) %qubit0_out_338 : !qco.qubit
+            %qubit0_out_342, %qubit1_out_343 = qco.rxx(%cst_1) %q_323, %q_340 : !qco.qubit, !qco.qubit
+            %q_344 = qco.rx(%cst_0) %qubit1_out_343 : !qco.qubit
+            %q_345 = qco.rz(%cst_1) %qubit0_out_342 : !qco.qubit
+            %q_346 = qco.rx(%cst_1) %q_345 : !qco.qubit
+            %qubit0_out_347, %qubit1_out_348 = qco.rxx(%cst_1) %q_328, %q_344 : !qco.qubit, !qco.qubit
+            %q_349 = qco.rx(%cst_0) %qubit1_out_348 : !qco.qubit
+            %q_350 = qco.rz(%cst_2) %q_349 : !qco.qubit
+            %q_351 = qco.rx(%cst_1) %qubit0_out_347 : !qco.qubit
+            %q_352, %b_353 = qco.measure %q_350 : !qco.qubit
+            cbit.store %b_353, %full[%c4] : !cbit.reg<6>
+            %q_354 = qco.reset %q_352 : !qco.qubit
+            %q_355 = qco.rz(%cst_2) %q_354 : !qco.qubit
+            %qubit0_out_356, %qubit1_out_357 = qco.rxx(%cst_1) %q_290, %q_355 : !qco.qubit, !qco.qubit
+            %q_358 = qco.rx(%cst_0) %qubit1_out_357 : !qco.qubit
+            %q_359 = qco.rz(%cst_1) %qubit0_out_356 : !qco.qubit
+            %q_360 = qco.rx(%cst_1) %q_359 : !qco.qubit
+            %qubit0_out_361, %qubit1_out_362 = qco.rxx(%cst_1) %q_341, %q_358 : !qco.qubit, !qco.qubit
+            %q_363 = qco.rx(%cst_0) %qubit1_out_362 : !qco.qubit
+            %q_364 = qco.rz(%cst_1) %qubit0_out_361 : !qco.qubit
+            %q_365 = qco.rx(%cst_1) %q_364 : !qco.qubit
+            %qubit0_out_366, %qubit1_out_367 = qco.rxx(%cst_1) %q_319, %q_363 : !qco.qubit, !qco.qubit
+            %q_368 = qco.rx(%cst_0) %qubit1_out_367 : !qco.qubit
+            %q_369 = qco.rz(%cst_1) %qubit0_out_366 : !qco.qubit
+            %q_370 = qco.rx(%cst_1) %q_369 : !qco.qubit
+            %qubit0_out_371, %qubit1_out_372 = qco.rxx(%cst_1) %q_351, %q_368 : !qco.qubit, !qco.qubit
+            %q_373 = qco.rx(%cst_0) %qubit1_out_372 : !qco.qubit
+            %q_374 = qco.rz(%cst_2) %q_373 : !qco.qubit
+            %q_375 = qco.rz(%cst_1) %qubit0_out_371 : !qco.qubit
+            %q_376 = qco.rx(%cst_1) %q_375 : !qco.qubit
+            %q_377, %b_378 = qco.measure %q_374 : !qco.qubit
+            cbit.store %b_378, %full[%c5] : !cbit.reg<6>
+            qco.yield %q_360, %q_337, %q_365, %q_315, %q_370, %q_346, %q_376, %q_377, %q_228 : !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit
+          } else args(%q_220 = %q_158, %q_221 = %q_159, %q_222 = %q_160, %q_223 = %q_180, %q_224 = %q_192, %q_225 = %q_200, %q_226 = %q_213, %q_227 = %q_214, %q_228 = %q_216) {
+            %q_229 = qco.reset %q_227 : !qco.qubit
+            %q_230 = qco.reset %q_228 : !qco.qubit
+            %q_231 = qco.rz(%cst_0) %q_230 : !qco.qubit
+            %q_232 = qco.rx(%cst_2) %q_231 : !qco.qubit
+            %q_233 = qco.rz(%cst_0) %q_232 : !qco.qubit
+            %q_234 = qco.rz(%cst_2) %q_229 : !qco.qubit
+            %q_235 = qco.rz(%cst_1) %q_221 : !qco.qubit
+            %q_236 = qco.rx(%cst_0) %q_235 : !qco.qubit
+            %q_237 = qco.rz(%cst_0) %q_236 : !qco.qubit
+            %qubit0_out_238, %qubit1_out_239 = qco.rxx(%cst_1) %q_237, %q_234 : !qco.qubit, !qco.qubit
+            %q_240 = qco.rx(%cst_0) %qubit1_out_239 : !qco.qubit
+            %q_241 = qco.rz(%cst_1) %qubit0_out_238 : !qco.qubit
+            %q_242 = qco.rx(%cst_1) %q_241 : !qco.qubit
+            %qubit0_out_243, %qubit1_out_244 = qco.rxx(%cst_1) %q_233, %q_240 : !qco.qubit, !qco.qubit
+            %q_245 = qco.rx(%cst_0) %qubit1_out_244 : !qco.qubit
+            %q_246 = qco.rx(%cst_1) %qubit0_out_243 : !qco.qubit
+            %q_247 = qco.rz(%cst_1) %q_222 : !qco.qubit
+            %q_248 = qco.rx(%cst_0) %q_247 : !qco.qubit
+            %q_249 = qco.rz(%cst_0) %q_248 : !qco.qubit
+            %qubit0_out_250, %qubit1_out_251 = qco.rxx(%cst_1) %q_249, %q_245 : !qco.qubit, !qco.qubit
+            %q_252 = qco.rx(%cst_0) %qubit1_out_251 : !qco.qubit
+            %q_253 = qco.rz(%cst_1) %qubit0_out_250 : !qco.qubit
+            %q_254 = qco.rx(%cst_1) %q_253 : !qco.qubit
+            %q_255 = qco.rz(%cst_1) %q_225 : !qco.qubit
+            %q_256 = qco.rx(%cst_0) %q_255 : !qco.qubit
+            %q_257 = qco.rz(%cst_0) %q_256 : !qco.qubit
+            %qubit0_out_258, %qubit1_out_259 = qco.rxx(%cst_1) %q_257, %q_252 : !qco.qubit, !qco.qubit
+            %q_260 = qco.rx(%cst_0) %qubit1_out_259 : !qco.qubit
+            %q_261 = qco.rz(%cst_1) %qubit0_out_258 : !qco.qubit
+            %q_262 = qco.rx(%cst_1) %q_261 : !qco.qubit
+            %qubit0_out_263, %qubit1_out_264 = qco.rxx(%cst_1) %q_246, %q_260 : !qco.qubit, !qco.qubit
+            %q_265 = qco.rx(%cst_0) %qubit1_out_264 : !qco.qubit
+            %q_266 = qco.rx(%cst_0) %qubit0_out_263 : !qco.qubit
+            %q_267 = qco.rz(%cst_1) %q_226 : !qco.qubit
+            %q_268 = qco.rx(%cst_0) %q_267 : !qco.qubit
+            %q_269 = qco.rz(%cst_0) %q_268 : !qco.qubit
+            %qubit0_out_270, %qubit1_out_271 = qco.rxx(%cst_1) %q_269, %q_265 : !qco.qubit, !qco.qubit
+            %q_272 = qco.rx(%cst_0) %qubit1_out_271 : !qco.qubit
+            %q_273 = qco.rz(%cst_2) %q_272 : !qco.qubit
+            %q_274 = qco.rz(%cst_1) %qubit0_out_270 : !qco.qubit
+            %q_275 = qco.rx(%cst_1) %q_274 : !qco.qubit
+            %q_276, %b_277 = qco.measure %q_273 : !qco.qubit
+            cbit.store %b_277, %syn[%c4] : !cbit.reg<6>
+            %q_278, %b_279 = qco.measure %q_266 : !qco.qubit
+            cbit.store %b_279, %flg[%c4] : !cbit.reg<6>
+            %b_280 = cbit.load %syn[%c4] : !cbit.reg<6>
+            %4 = scf.if %b_280 -> (i1) {
+              scf.yield %true : i1
+            } else {
+              %b_282 = cbit.load %flg[%c4] : !cbit.reg<6>
+              scf.yield %b_282 : i1
+            }
+            %linearResults_281:9 = qco.if %4 args(%q_282 = %q_220, %q_283 = %q_242, %q_284 = %q_254, %q_285 = %q_223, %q_286 = %q_224, %q_287 = %q_262, %q_288 = %q_275, %q_289 = %q_276, %q_290 = %q_278) -> (!qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit) {
+              %q_291 = qco.reset %q_289 : !qco.qubit
+              %q_292 = qco.rz(%cst_0) %q_291 : !qco.qubit
+              %q_293 = qco.rx(%cst_2) %q_292 : !qco.qubit
+              %q_294 = qco.rz(%cst_0) %q_293 : !qco.qubit
+              %q_295 = qco.rz(%cst_2) %q_285 : !qco.qubit
+              %qubit0_out_296, %qubit1_out_297 = qco.rxx(%cst_1) %q_294, %q_295 : !qco.qubit, !qco.qubit
+              %q_298 = qco.rz(%cst_1) %qubit1_out_297 : !qco.qubit
+              %q_299 = qco.rx(%cst) %q_298 : !qco.qubit
+              %q_300 = qco.rx(%cst_1) %qubit0_out_296 : !qco.qubit
+              %q_301 = qco.rz(%cst_2) %q_286 : !qco.qubit
+              %qubit0_out_302, %qubit1_out_303 = qco.rxx(%cst_1) %q_300, %q_301 : !qco.qubit, !qco.qubit
+              %q_304 = qco.rx(%cst_0) %qubit1_out_303 : !qco.qubit
+              %q_305 = qco.rx(%cst_1) %qubit0_out_302 : !qco.qubit
+              %q_306 = qco.rz(%cst_2) %q_287 : !qco.qubit
+              %qubit0_out_307, %qubit1_out_308 = qco.rxx(%cst_1) %q_305, %q_306 : !qco.qubit, !qco.qubit
+              %q_309 = qco.rx(%cst_0) %qubit1_out_308 : !qco.qubit
+              %q_310 = qco.rx(%cst_1) %qubit0_out_307 : !qco.qubit
+              %q_311 = qco.rz(%cst_2) %q_288 : !qco.qubit
+              %qubit0_out_312, %qubit1_out_313 = qco.rxx(%cst_1) %q_310, %q_311 : !qco.qubit, !qco.qubit
+              %q_314 = qco.rx(%cst_0) %qubit1_out_313 : !qco.qubit
+              %q_315 = qco.rx(%cst_0) %qubit0_out_312 : !qco.qubit
+              %q_316, %b_317 = qco.measure %q_315 : !qco.qubit
+              cbit.store %b_317, %full[%c0] : !cbit.reg<6>
+              %q_318 = qco.reset %q_316 : !qco.qubit
+              %q_319 = qco.rz(%cst_0) %q_318 : !qco.qubit
+              %q_320 = qco.rx(%cst_2) %q_319 : !qco.qubit
+              %q_321 = qco.rz(%cst_0) %q_320 : !qco.qubit
+              %q_322 = qco.rz(%cst_2) %q_283 : !qco.qubit
+              %qubit0_out_323, %qubit1_out_324 = qco.rxx(%cst_1) %q_321, %q_322 : !qco.qubit, !qco.qubit
+              %q_325 = qco.rz(%cst_1) %qubit1_out_324 : !qco.qubit
+              %q_326 = qco.rx(%cst) %q_325 : !qco.qubit
+              %q_327 = qco.rx(%cst_1) %qubit0_out_323 : !qco.qubit
+              %q_328 = qco.rz(%cst_2) %q_284 : !qco.qubit
+              %qubit0_out_329, %qubit1_out_330 = qco.rxx(%cst_1) %q_327, %q_328 : !qco.qubit, !qco.qubit
+              %q_331 = qco.rx(%cst_0) %qubit1_out_330 : !qco.qubit
+              %q_332 = qco.rx(%cst_1) %qubit0_out_329 : !qco.qubit
+              %qubit0_out_333, %qubit1_out_334 = qco.rxx(%cst_1) %q_332, %q_309 : !qco.qubit, !qco.qubit
+              %q_335 = qco.rz(%cst_1) %qubit1_out_334 : !qco.qubit
+              %q_336 = qco.rx(%cst) %q_335 : !qco.qubit
+              %q_337 = qco.rx(%cst_1) %qubit0_out_333 : !qco.qubit
+              %qubit0_out_338, %qubit1_out_339 = qco.rxx(%cst_1) %q_337, %q_314 : !qco.qubit, !qco.qubit
+              %q_340 = qco.rx(%cst_0) %qubit1_out_339 : !qco.qubit
+              %q_341 = qco.rx(%cst_0) %qubit0_out_338 : !qco.qubit
+              %q_342, %b_343 = qco.measure %q_341 : !qco.qubit
+              cbit.store %b_343, %full[%c1] : !cbit.reg<6>
+              %q_344 = qco.reset %q_342 : !qco.qubit
+              %q_345 = qco.rz(%cst_0) %q_344 : !qco.qubit
+              %q_346 = qco.rx(%cst_2) %q_345 : !qco.qubit
+              %q_347 = qco.rz(%cst_0) %q_346 : !qco.qubit
+              %q_348 = qco.rz(%cst_2) %q_282 : !qco.qubit
+              %qubit0_out_349, %qubit1_out_350 = qco.rxx(%cst_1) %q_347, %q_348 : !qco.qubit, !qco.qubit
+              %q_351 = qco.rz(%cst_1) %qubit1_out_350 : !qco.qubit
+              %q_352 = qco.rx(%cst) %q_351 : !qco.qubit
+              %q_353 = qco.rx(%cst_1) %qubit0_out_349 : !qco.qubit
+              %qubit0_out_354, %qubit1_out_355 = qco.rxx(%cst_1) %q_353, %q_331 : !qco.qubit, !qco.qubit
+              %q_356 = qco.rz(%cst_1) %qubit1_out_355 : !qco.qubit
+              %q_357 = qco.rx(%cst) %q_356 : !qco.qubit
+              %q_358 = qco.rx(%cst_1) %qubit0_out_354 : !qco.qubit
+              %qubit0_out_359, %qubit1_out_360 = qco.rxx(%cst_1) %q_358, %q_304 : !qco.qubit, !qco.qubit
+              %q_361 = qco.rz(%cst_1) %qubit1_out_360 : !qco.qubit
+              %q_362 = qco.rx(%cst) %q_361 : !qco.qubit
+              %q_363 = qco.rx(%cst_1) %qubit0_out_359 : !qco.qubit
+              %qubit0_out_364, %qubit1_out_365 = qco.rxx(%cst_1) %q_363, %q_340 : !qco.qubit, !qco.qubit
+              %q_366 = qco.rz(%cst_1) %qubit1_out_365 : !qco.qubit
+              %q_367 = qco.rx(%cst) %q_366 : !qco.qubit
+              %q_368 = qco.rx(%cst_0) %qubit0_out_364 : !qco.qubit
+              %q_369, %b_370 = qco.measure %q_368 : !qco.qubit
+              cbit.store %b_370, %full[%c2] : !cbit.reg<6>
+              %q_371 = qco.reset %q_369 : !qco.qubit
+              %q_372 = qco.rz(%cst_2) %q_371 : !qco.qubit
+              %qubit0_out_373, %qubit1_out_374 = qco.rxx(%cst_1) %q_299, %q_372 : !qco.qubit, !qco.qubit
+              %q_375 = qco.rx(%cst_0) %qubit1_out_374 : !qco.qubit
+              %q_376 = qco.rz(%cst_1) %qubit0_out_373 : !qco.qubit
+              %q_377 = qco.rx(%cst_1) %q_376 : !qco.qubit
+              %qubit0_out_378, %qubit1_out_379 = qco.rxx(%cst_1) %q_362, %q_375 : !qco.qubit, !qco.qubit
+              %q_380 = qco.rx(%cst_0) %qubit1_out_379 : !qco.qubit
+              %q_381 = qco.rx(%cst_1) %qubit0_out_378 : !qco.qubit
+              %qubit0_out_382, %qubit1_out_383 = qco.rxx(%cst_1) %q_336, %q_380 : !qco.qubit, !qco.qubit
+              %q_384 = qco.rx(%cst_0) %qubit1_out_383 : !qco.qubit
+              %q_385 = qco.rx(%cst_1) %qubit0_out_382 : !qco.qubit
+              %qubit0_out_386, %qubit1_out_387 = qco.rxx(%cst_1) %q_367, %q_384 : !qco.qubit, !qco.qubit
+              %q_388 = qco.rx(%cst_0) %qubit1_out_387 : !qco.qubit
+              %q_389 = qco.rz(%cst_2) %q_388 : !qco.qubit
+              %q_390 = qco.rx(%cst_1) %qubit0_out_386 : !qco.qubit
+              %q_391, %b_392 = qco.measure %q_389 : !qco.qubit
+              cbit.store %b_392, %full[%c3] : !cbit.reg<6>
+              %q_393 = qco.reset %q_391 : !qco.qubit
+              %q_394 = qco.rz(%cst_2) %q_393 : !qco.qubit
+              %qubit0_out_395, %qubit1_out_396 = qco.rxx(%cst_1) %q_326, %q_394 : !qco.qubit, !qco.qubit
+              %q_397 = qco.rx(%cst_0) %qubit1_out_396 : !qco.qubit
+              %q_398 = qco.rz(%cst_1) %qubit0_out_395 : !qco.qubit
+              %q_399 = qco.rx(%cst_1) %q_398 : !qco.qubit
+              %qubit0_out_400, %qubit1_out_401 = qco.rxx(%cst_1) %q_357, %q_397 : !qco.qubit, !qco.qubit
+              %q_402 = qco.rx(%cst_0) %qubit1_out_401 : !qco.qubit
+              %q_403 = qco.rx(%cst_1) %qubit0_out_400 : !qco.qubit
+              %qubit0_out_404, %qubit1_out_405 = qco.rxx(%cst_1) %q_385, %q_402 : !qco.qubit, !qco.qubit
+              %q_406 = qco.rx(%cst_0) %qubit1_out_405 : !qco.qubit
+              %q_407 = qco.rz(%cst_1) %qubit0_out_404 : !qco.qubit
+              %q_408 = qco.rx(%cst_1) %q_407 : !qco.qubit
+              %qubit0_out_409, %qubit1_out_410 = qco.rxx(%cst_1) %q_390, %q_406 : !qco.qubit, !qco.qubit
+              %q_411 = qco.rx(%cst_0) %qubit1_out_410 : !qco.qubit
+              %q_412 = qco.rz(%cst_2) %q_411 : !qco.qubit
+              %q_413 = qco.rx(%cst_1) %qubit0_out_409 : !qco.qubit
+              %q_414, %b_415 = qco.measure %q_412 : !qco.qubit
+              cbit.store %b_415, %full[%c4] : !cbit.reg<6>
+              %q_416 = qco.reset %q_414 : !qco.qubit
+              %q_417 = qco.rz(%cst_2) %q_416 : !qco.qubit
+              %qubit0_out_418, %qubit1_out_419 = qco.rxx(%cst_1) %q_352, %q_417 : !qco.qubit, !qco.qubit
+              %q_420 = qco.rx(%cst_0) %qubit1_out_419 : !qco.qubit
+              %q_421 = qco.rz(%cst_1) %qubit0_out_418 : !qco.qubit
+              %q_422 = qco.rx(%cst_1) %q_421 : !qco.qubit
+              %qubit0_out_423, %qubit1_out_424 = qco.rxx(%cst_1) %q_403, %q_420 : !qco.qubit, !qco.qubit
+              %q_425 = qco.rx(%cst_0) %qubit1_out_424 : !qco.qubit
+              %q_426 = qco.rz(%cst_1) %qubit0_out_423 : !qco.qubit
+              %q_427 = qco.rx(%cst_1) %q_426 : !qco.qubit
+              %qubit0_out_428, %qubit1_out_429 = qco.rxx(%cst_1) %q_381, %q_425 : !qco.qubit, !qco.qubit
+              %q_430 = qco.rx(%cst_0) %qubit1_out_429 : !qco.qubit
+              %q_431 = qco.rz(%cst_1) %qubit0_out_428 : !qco.qubit
+              %q_432 = qco.rx(%cst_1) %q_431 : !qco.qubit
+              %qubit0_out_433, %qubit1_out_434 = qco.rxx(%cst_1) %q_413, %q_430 : !qco.qubit, !qco.qubit
+              %q_435 = qco.rx(%cst_0) %qubit1_out_434 : !qco.qubit
+              %q_436 = qco.rz(%cst_2) %q_435 : !qco.qubit
+              %q_437 = qco.rz(%cst_1) %qubit0_out_433 : !qco.qubit
+              %q_438 = qco.rx(%cst_1) %q_437 : !qco.qubit
+              %q_439, %b_440 = qco.measure %q_436 : !qco.qubit
+              cbit.store %b_440, %full[%c5] : !cbit.reg<6>
+              qco.yield %q_422, %q_399, %q_427, %q_377, %q_432, %q_408, %q_438, %q_439, %q_290 : !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit
+            } else args(%q_282 = %q_220, %q_283 = %q_242, %q_284 = %q_254, %q_285 = %q_223, %q_286 = %q_224, %q_287 = %q_262, %q_288 = %q_275, %q_289 = %q_276, %q_290 = %q_278) {
+              %q_291 = qco.reset %q_289 : !qco.qubit
+              %q_292 = qco.reset %q_290 : !qco.qubit
+              %q_293 = qco.rz(%cst_0) %q_292 : !qco.qubit
+              %q_294 = qco.rx(%cst_2) %q_293 : !qco.qubit
+              %q_295 = qco.rz(%cst_0) %q_294 : !qco.qubit
+              %q_296 = qco.rz(%cst_2) %q_291 : !qco.qubit
+              %q_297 = qco.rz(%cst_1) %q_282 : !qco.qubit
+              %q_298 = qco.rx(%cst_0) %q_297 : !qco.qubit
+              %q_299 = qco.rz(%cst_0) %q_298 : !qco.qubit
+              %qubit0_out_300, %qubit1_out_301 = qco.rxx(%cst_1) %q_299, %q_296 : !qco.qubit, !qco.qubit
+              %q_302 = qco.rx(%cst_0) %qubit1_out_301 : !qco.qubit
+              %q_303 = qco.rz(%cst_1) %qubit0_out_300 : !qco.qubit
+              %q_304 = qco.rx(%cst_1) %q_303 : !qco.qubit
+              %qubit0_out_305, %qubit1_out_306 = qco.rxx(%cst_1) %q_295, %q_302 : !qco.qubit, !qco.qubit
+              %q_307 = qco.rx(%cst_0) %qubit1_out_306 : !qco.qubit
+              %q_308 = qco.rx(%cst_1) %qubit0_out_305 : !qco.qubit
+              %q_309 = qco.rz(%cst_1) %q_284 : !qco.qubit
+              %q_310 = qco.rx(%cst_0) %q_309 : !qco.qubit
+              %q_311 = qco.rz(%cst_0) %q_310 : !qco.qubit
+              %qubit0_out_312, %qubit1_out_313 = qco.rxx(%cst_1) %q_311, %q_307 : !qco.qubit, !qco.qubit
+              %q_314 = qco.rx(%cst_0) %qubit1_out_313 : !qco.qubit
+              %q_315 = qco.rz(%cst_1) %qubit0_out_312 : !qco.qubit
+              %q_316 = qco.rx(%cst_1) %q_315 : !qco.qubit
+              %q_317 = qco.rz(%cst_1) %q_286 : !qco.qubit
+              %q_318 = qco.rx(%cst_0) %q_317 : !qco.qubit
+              %q_319 = qco.rz(%cst_0) %q_318 : !qco.qubit
+              %qubit0_out_320, %qubit1_out_321 = qco.rxx(%cst_1) %q_319, %q_314 : !qco.qubit, !qco.qubit
+              %q_322 = qco.rx(%cst_0) %qubit1_out_321 : !qco.qubit
+              %q_323 = qco.rz(%cst_1) %qubit0_out_320 : !qco.qubit
+              %q_324 = qco.rx(%cst_1) %q_323 : !qco.qubit
+              %qubit0_out_325, %qubit1_out_326 = qco.rxx(%cst_1) %q_308, %q_322 : !qco.qubit, !qco.qubit
+              %q_327 = qco.rx(%cst_0) %qubit1_out_326 : !qco.qubit
+              %q_328 = qco.rx(%cst_0) %qubit0_out_325 : !qco.qubit
+              %q_329 = qco.rz(%cst_1) %q_288 : !qco.qubit
+              %q_330 = qco.rx(%cst_0) %q_329 : !qco.qubit
+              %q_331 = qco.rz(%cst_0) %q_330 : !qco.qubit
+              %qubit0_out_332, %qubit1_out_333 = qco.rxx(%cst_1) %q_331, %q_327 : !qco.qubit, !qco.qubit
+              %q_334 = qco.rx(%cst_0) %qubit1_out_333 : !qco.qubit
+              %q_335 = qco.rz(%cst_2) %q_334 : !qco.qubit
+              %q_336 = qco.rz(%cst_1) %qubit0_out_332 : !qco.qubit
+              %q_337 = qco.rx(%cst_1) %q_336 : !qco.qubit
+              %q_338, %b_339 = qco.measure %q_335 : !qco.qubit
+              cbit.store %b_339, %syn[%c5] : !cbit.reg<6>
+              %q_340, %b_341 = qco.measure %q_328 : !qco.qubit
+              cbit.store %b_341, %flg[%c5] : !cbit.reg<6>
+              %b_342 = cbit.load %syn[%c5] : !cbit.reg<6>
+              %5 = scf.if %b_342 -> (i1) {
+                scf.yield %true : i1
+              } else {
+                %b_344 = cbit.load %flg[%c5] : !cbit.reg<6>
+                scf.yield %b_344 : i1
+              }
+              %linearResults_343:8 = qco.if %5 args(%q_344 = %q_304, %q_345 = %q_283, %q_346 = %q_316, %q_347 = %q_285, %q_348 = %q_324, %q_349 = %q_287, %q_350 = %q_337, %q_351 = %q_338) -> (!qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit) {
+                %q_352 = qco.reset %q_351 : !qco.qubit
+                %q_353 = qco.rz(%cst_0) %q_352 : !qco.qubit
+                %q_354 = qco.rx(%cst_2) %q_353 : !qco.qubit
+                %q_355 = qco.rz(%cst_0) %q_354 : !qco.qubit
+                %q_356 = qco.rz(%cst_2) %q_347 : !qco.qubit
+                %qubit0_out_357, %qubit1_out_358 = qco.rxx(%cst_1) %q_355, %q_356 : !qco.qubit, !qco.qubit
+                %q_359 = qco.rz(%cst_1) %qubit1_out_358 : !qco.qubit
+                %q_360 = qco.rx(%cst) %q_359 : !qco.qubit
+                %q_361 = qco.rx(%cst_1) %qubit0_out_357 : !qco.qubit
+                %q_362 = qco.rz(%cst_2) %q_348 : !qco.qubit
+                %qubit0_out_363, %qubit1_out_364 = qco.rxx(%cst_1) %q_361, %q_362 : !qco.qubit, !qco.qubit
+                %q_365 = qco.rx(%cst_0) %qubit1_out_364 : !qco.qubit
+                %q_366 = qco.rx(%cst_1) %qubit0_out_363 : !qco.qubit
+                %q_367 = qco.rz(%cst_2) %q_349 : !qco.qubit
+                %qubit0_out_368, %qubit1_out_369 = qco.rxx(%cst_1) %q_366, %q_367 : !qco.qubit, !qco.qubit
+                %q_370 = qco.rx(%cst_0) %qubit1_out_369 : !qco.qubit
+                %q_371 = qco.rx(%cst_1) %qubit0_out_368 : !qco.qubit
+                %q_372 = qco.rz(%cst_2) %q_350 : !qco.qubit
+                %qubit0_out_373, %qubit1_out_374 = qco.rxx(%cst_1) %q_371, %q_372 : !qco.qubit, !qco.qubit
+                %q_375 = qco.rx(%cst_0) %qubit1_out_374 : !qco.qubit
+                %q_376 = qco.rx(%cst_0) %qubit0_out_373 : !qco.qubit
+                %q_377, %b_378 = qco.measure %q_376 : !qco.qubit
+                cbit.store %b_378, %full[%c0] : !cbit.reg<6>
+                %q_379 = qco.reset %q_377 : !qco.qubit
+                %q_380 = qco.rz(%cst_0) %q_379 : !qco.qubit
+                %q_381 = qco.rx(%cst_2) %q_380 : !qco.qubit
+                %q_382 = qco.rz(%cst_0) %q_381 : !qco.qubit
+                %q_383 = qco.rz(%cst_2) %q_345 : !qco.qubit
+                %qubit0_out_384, %qubit1_out_385 = qco.rxx(%cst_1) %q_382, %q_383 : !qco.qubit, !qco.qubit
+                %q_386 = qco.rz(%cst_1) %qubit1_out_385 : !qco.qubit
+                %q_387 = qco.rx(%cst) %q_386 : !qco.qubit
+                %q_388 = qco.rx(%cst_1) %qubit0_out_384 : !qco.qubit
+                %q_389 = qco.rz(%cst_2) %q_346 : !qco.qubit
+                %qubit0_out_390, %qubit1_out_391 = qco.rxx(%cst_1) %q_388, %q_389 : !qco.qubit, !qco.qubit
+                %q_392 = qco.rx(%cst_0) %qubit1_out_391 : !qco.qubit
+                %q_393 = qco.rx(%cst_1) %qubit0_out_390 : !qco.qubit
+                %qubit0_out_394, %qubit1_out_395 = qco.rxx(%cst_1) %q_393, %q_370 : !qco.qubit, !qco.qubit
+                %q_396 = qco.rz(%cst_1) %qubit1_out_395 : !qco.qubit
+                %q_397 = qco.rx(%cst) %q_396 : !qco.qubit
+                %q_398 = qco.rx(%cst_1) %qubit0_out_394 : !qco.qubit
+                %qubit0_out_399, %qubit1_out_400 = qco.rxx(%cst_1) %q_398, %q_375 : !qco.qubit, !qco.qubit
+                %q_401 = qco.rx(%cst_0) %qubit1_out_400 : !qco.qubit
+                %q_402 = qco.rx(%cst_0) %qubit0_out_399 : !qco.qubit
+                %q_403, %b_404 = qco.measure %q_402 : !qco.qubit
+                cbit.store %b_404, %full[%c1] : !cbit.reg<6>
+                %q_405 = qco.reset %q_403 : !qco.qubit
+                %q_406 = qco.rz(%cst_0) %q_405 : !qco.qubit
+                %q_407 = qco.rx(%cst_2) %q_406 : !qco.qubit
+                %q_408 = qco.rz(%cst_0) %q_407 : !qco.qubit
+                %q_409 = qco.rz(%cst_2) %q_344 : !qco.qubit
+                %qubit0_out_410, %qubit1_out_411 = qco.rxx(%cst_1) %q_408, %q_409 : !qco.qubit, !qco.qubit
+                %q_412 = qco.rz(%cst_1) %qubit1_out_411 : !qco.qubit
+                %q_413 = qco.rx(%cst) %q_412 : !qco.qubit
+                %q_414 = qco.rx(%cst_1) %qubit0_out_410 : !qco.qubit
+                %qubit0_out_415, %qubit1_out_416 = qco.rxx(%cst_1) %q_414, %q_392 : !qco.qubit, !qco.qubit
+                %q_417 = qco.rz(%cst_1) %qubit1_out_416 : !qco.qubit
+                %q_418 = qco.rx(%cst) %q_417 : !qco.qubit
+                %q_419 = qco.rx(%cst_1) %qubit0_out_415 : !qco.qubit
+                %qubit0_out_420, %qubit1_out_421 = qco.rxx(%cst_1) %q_419, %q_365 : !qco.qubit, !qco.qubit
+                %q_422 = qco.rz(%cst_1) %qubit1_out_421 : !qco.qubit
+                %q_423 = qco.rx(%cst) %q_422 : !qco.qubit
+                %q_424 = qco.rx(%cst_1) %qubit0_out_420 : !qco.qubit
+                %qubit0_out_425, %qubit1_out_426 = qco.rxx(%cst_1) %q_424, %q_401 : !qco.qubit, !qco.qubit
+                %q_427 = qco.rz(%cst_1) %qubit1_out_426 : !qco.qubit
+                %q_428 = qco.rx(%cst) %q_427 : !qco.qubit
+                %q_429 = qco.rx(%cst_0) %qubit0_out_425 : !qco.qubit
+                %q_430, %b_431 = qco.measure %q_429 : !qco.qubit
+                cbit.store %b_431, %full[%c2] : !cbit.reg<6>
+                %q_432 = qco.reset %q_430 : !qco.qubit
+                %q_433 = qco.rz(%cst_2) %q_432 : !qco.qubit
+                %qubit0_out_434, %qubit1_out_435 = qco.rxx(%cst_1) %q_360, %q_433 : !qco.qubit, !qco.qubit
+                %q_436 = qco.rx(%cst_0) %qubit1_out_435 : !qco.qubit
+                %q_437 = qco.rz(%cst_1) %qubit0_out_434 : !qco.qubit
+                %q_438 = qco.rx(%cst_1) %q_437 : !qco.qubit
+                %qubit0_out_439, %qubit1_out_440 = qco.rxx(%cst_1) %q_423, %q_436 : !qco.qubit, !qco.qubit
+                %q_441 = qco.rx(%cst_0) %qubit1_out_440 : !qco.qubit
+                %q_442 = qco.rx(%cst_1) %qubit0_out_439 : !qco.qubit
+                %qubit0_out_443, %qubit1_out_444 = qco.rxx(%cst_1) %q_397, %q_441 : !qco.qubit, !qco.qubit
+                %q_445 = qco.rx(%cst_0) %qubit1_out_444 : !qco.qubit
+                %q_446 = qco.rx(%cst_1) %qubit0_out_443 : !qco.qubit
+                %qubit0_out_447, %qubit1_out_448 = qco.rxx(%cst_1) %q_428, %q_445 : !qco.qubit, !qco.qubit
+                %q_449 = qco.rx(%cst_0) %qubit1_out_448 : !qco.qubit
+                %q_450 = qco.rz(%cst_2) %q_449 : !qco.qubit
+                %q_451 = qco.rx(%cst_1) %qubit0_out_447 : !qco.qubit
+                %q_452, %b_453 = qco.measure %q_450 : !qco.qubit
+                cbit.store %b_453, %full[%c3] : !cbit.reg<6>
+                %q_454 = qco.reset %q_452 : !qco.qubit
+                %q_455 = qco.rz(%cst_2) %q_454 : !qco.qubit
+                %qubit0_out_456, %qubit1_out_457 = qco.rxx(%cst_1) %q_387, %q_455 : !qco.qubit, !qco.qubit
+                %q_458 = qco.rx(%cst_0) %qubit1_out_457 : !qco.qubit
+                %q_459 = qco.rz(%cst_1) %qubit0_out_456 : !qco.qubit
+                %q_460 = qco.rx(%cst_1) %q_459 : !qco.qubit
+                %qubit0_out_461, %qubit1_out_462 = qco.rxx(%cst_1) %q_418, %q_458 : !qco.qubit, !qco.qubit
+                %q_463 = qco.rx(%cst_0) %qubit1_out_462 : !qco.qubit
+                %q_464 = qco.rx(%cst_1) %qubit0_out_461 : !qco.qubit
+                %qubit0_out_465, %qubit1_out_466 = qco.rxx(%cst_1) %q_446, %q_463 : !qco.qubit, !qco.qubit
+                %q_467 = qco.rx(%cst_0) %qubit1_out_466 : !qco.qubit
+                %q_468 = qco.rz(%cst_1) %qubit0_out_465 : !qco.qubit
+                %q_469 = qco.rx(%cst_1) %q_468 : !qco.qubit
+                %qubit0_out_470, %qubit1_out_471 = qco.rxx(%cst_1) %q_451, %q_467 : !qco.qubit, !qco.qubit
+                %q_472 = qco.rx(%cst_0) %qubit1_out_471 : !qco.qubit
+                %q_473 = qco.rz(%cst_2) %q_472 : !qco.qubit
+                %q_474 = qco.rx(%cst_1) %qubit0_out_470 : !qco.qubit
+                %q_475, %b_476 = qco.measure %q_473 : !qco.qubit
+                cbit.store %b_476, %full[%c4] : !cbit.reg<6>
+                %q_477 = qco.reset %q_475 : !qco.qubit
+                %q_478 = qco.rz(%cst_2) %q_477 : !qco.qubit
+                %qubit0_out_479, %qubit1_out_480 = qco.rxx(%cst_1) %q_413, %q_478 : !qco.qubit, !qco.qubit
+                %q_481 = qco.rx(%cst_0) %qubit1_out_480 : !qco.qubit
+                %q_482 = qco.rz(%cst_1) %qubit0_out_479 : !qco.qubit
+                %q_483 = qco.rx(%cst_1) %q_482 : !qco.qubit
+                %qubit0_out_484, %qubit1_out_485 = qco.rxx(%cst_1) %q_464, %q_481 : !qco.qubit, !qco.qubit
+                %q_486 = qco.rx(%cst_0) %qubit1_out_485 : !qco.qubit
+                %q_487 = qco.rz(%cst_1) %qubit0_out_484 : !qco.qubit
+                %q_488 = qco.rx(%cst_1) %q_487 : !qco.qubit
+                %qubit0_out_489, %qubit1_out_490 = qco.rxx(%cst_1) %q_442, %q_486 : !qco.qubit, !qco.qubit
+                %q_491 = qco.rx(%cst_0) %qubit1_out_490 : !qco.qubit
+                %q_492 = qco.rz(%cst_1) %qubit0_out_489 : !qco.qubit
+                %q_493 = qco.rx(%cst_1) %q_492 : !qco.qubit
+                %qubit0_out_494, %qubit1_out_495 = qco.rxx(%cst_1) %q_474, %q_491 : !qco.qubit, !qco.qubit
+                %q_496 = qco.rx(%cst_0) %qubit1_out_495 : !qco.qubit
+                %q_497 = qco.rz(%cst_2) %q_496 : !qco.qubit
+                %q_498 = qco.rz(%cst_1) %qubit0_out_494 : !qco.qubit
+                %q_499 = qco.rx(%cst_1) %q_498 : !qco.qubit
+                %q_500, %b_501 = qco.measure %q_497 : !qco.qubit
+                cbit.store %b_501, %full[%c5] : !cbit.reg<6>
+                qco.yield %q_483, %q_460, %q_488, %q_438, %q_493, %q_469, %q_499, %q_500 : !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit
+              } else args(%q_344 = %q_304, %q_345 = %q_283, %q_346 = %q_316, %q_347 = %q_285, %q_348 = %q_324, %q_349 = %q_287, %q_350 = %q_337, %q_351 = %q_338) {
+                qco.yield %q_344, %q_345, %q_346, %q_347, %q_348, %q_349, %q_350, %q_351 : !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit
+              }
+              qco.yield %linearResults_343#0, %linearResults_343#1, %linearResults_343#2, %linearResults_343#3, %linearResults_343#4, %linearResults_343#5, %linearResults_343#6, %linearResults_343#7, %q_340 : !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit
+            }
+            qco.yield %linearResults_281#0, %linearResults_281#1, %linearResults_281#2, %linearResults_281#3, %linearResults_281#4, %linearResults_281#5, %linearResults_281#6, %linearResults_281#7, %linearResults_281#8 : !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit
+          }
+          qco.yield %linearResults_219#0, %linearResults_219#1, %linearResults_219#2, %linearResults_219#3, %linearResults_219#4, %linearResults_219#5, %linearResults_219#6, %linearResults_219#7, %linearResults_219#8 : !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit
+        }
+        qco.yield %linearResults_157#0, %linearResults_157#1, %linearResults_157#2, %linearResults_157#3, %linearResults_157#4, %linearResults_157#5, %linearResults_157#6, %linearResults_157#7, %linearResults_157#8 : !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit
+      }
+      qco.yield %linearResults_103#0, %linearResults_103#1, %linearResults_103#2, %linearResults_103#3, %linearResults_103#4, %linearResults_103#5, %linearResults_103#6, %linearResults_103#7, %linearResults_103#8 : !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit, !qco.qubit
+    }
+    qco.sink %linearResults#0 : !qco.qubit
+    qco.sink %linearResults#1 : !qco.qubit
+    qco.sink %linearResults#2 : !qco.qubit
+    qco.sink %linearResults#3 : !qco.qubit
+    qco.sink %linearResults#4 : !qco.qubit
+    qco.sink %linearResults#5 : !qco.qubit
+    qco.sink %linearResults#6 : !qco.qubit
+    qco.sink %linearResults#7 : !qco.qubit
+    qco.sink %linearResults#8 : !qco.qubit
+    return %syn, %flg, %full : !cbit.reg<6>, !cbit.reg<6>, !cbit.reg<6>
+  }
+}
