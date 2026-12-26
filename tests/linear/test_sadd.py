@@ -15,6 +15,7 @@ from math import pi
 from typing import TYPE_CHECKING
 
 import pytest
+from matplotlib.figure import Figure
 
 from mqt.ionshuttler import visualize
 from mqt.ionshuttler.core.gates import Rx
@@ -149,7 +150,7 @@ def test_sadd_result_is_directly_visualizable() -> None:
     output = run_sadd(compilation, SADDMethod.PULSE_ONLY)
     figure = visualize(output.result)
 
-    assert figure is not None
+    assert isinstance(figure, Figure)
     pyplot.close(figure)
 
 
