@@ -897,7 +897,7 @@ def _materialize_solution(
 ) -> tuple[Schedule | None, dict[int, tuple[int, ...]], str, str | None]:
     try:
         updated, pulse_action_ids = _materialize_and_validate(problem, transport_actions, pulse_timesteps)
-    except Exception as error:  # ruff: ignore[blind-except] - Validation details are part of the solver result.
+    except Exception as error:  # ruff: ignore[catch-exception-or-base-exception] - Validation details are part of the solver result.
         return None, {}, "invalid", str(error)
     return updated, pulse_action_ids, "valid", None
 

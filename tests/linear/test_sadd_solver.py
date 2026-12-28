@@ -267,12 +267,12 @@ def test_position_model_rejects_traversing_a_retained_shuttle_edge() -> None:
     x = {}
     occupancy = []
     for site in range(architecture.num_sites):
-        variable = model.NewBoolVar(f"x_i0_s{site}_t0")
+        variable = model.new_bool_var(f"x_i0_s{site}_t0")
         x[0, 0, site] = variable
         occupancy.append(variable)
-    model.AddExactlyOne(occupancy)
+    model.add_exactly_one(occupancy)
     sadd_solver_module._add_position_and_movement_constraints(model, problem, timeline, x, allow_transport=True)
-    model.Add(x[0, 0, 1] == 1)
+    model.add(x[0, 0, 1] == 1)
 
     assert cp_model.CpSolver().Solve(model) == cp_model.INFEASIBLE
 
@@ -363,11 +363,11 @@ def test_ring_position_model_recognizes_a_wrap_swap() -> None:
     for ion, target_site in enumerate((3, 0)):
         occupancy = []
         for site in range(architecture.num_sites):
-            variable = model.NewBoolVar(f"x_i{ion}_s{site}_t0")
+            variable = model.new_bool_var(f"x_i{ion}_s{site}_t0")
             x[ion, 0, site] = variable
             occupancy.append(variable)
-        model.AddExactlyOne(occupancy)
-        model.Add(x[ion, 0, target_site] == 1)
+        model.add_exactly_one(occupancy)
+        model.add(x[ion, 0, target_site] == 1)
     move = sadd_solver_module._add_position_and_movement_constraints(model, problem, timeline, x, allow_transport=True)
     shuttle, swap = sadd_solver_module._add_transport_kind_constraints(model, problem, x, move)
 
@@ -463,10 +463,10 @@ def _duration_model(
         for rel_t in range(problem.duration):
             occupancy = []
             for site in range(architecture.num_sites):
-                variable = model.NewBoolVar(f"x_i{ion}_s{site}_t{rel_t}")
+                variable = model.new_bool_var(f"x_i{ion}_s{site}_t{rel_t}")
                 x[ion, rel_t, site] = variable
                 occupancy.append(variable)
-            model.AddExactlyOne(occupancy)
+            model.add_exactly_one(occupancy)
     move = sadd_solver_module._add_position_and_movement_constraints(model, problem, timeline, x, allow_transport=True)
     shuttle, swap = sadd_solver_module._add_transport_kind_constraints(model, problem, x, move)
     control = sadd_solver_module._add_control_constraints(model, problem, timeline, x, move, allow_pulses=True)
